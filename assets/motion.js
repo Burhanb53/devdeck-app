@@ -104,7 +104,7 @@
   // ---------- pinned story ----------
   var steps = $$('.s-step'), stageVis = $$('.stage-vis'), dots = $$('.stage-dots i'), title = $('#stage-title')
   if (steps.length) {
-    var TITLES = ['GitHub', 'Deployments', 'Servers', 'AI workspace']
+    var TITLES = steps.map(function (s) { return s.getAttribute('data-title') || '' }), TIMES = steps.map(function (s) { var b = $('.s-num b', s); return b ? b.textContent : '' }), clock = $('#stage-clock')
     var counted = {}
     var countUp = function (root, key) {
       if (counted[key]) return; counted[key] = 1
@@ -120,6 +120,7 @@
       dots.forEach(function (d, k) { d.classList.toggle('on', k === i) })
       stageVis.forEach(function (v, k) { v.classList.remove('on'); if (k === i) { void v.offsetWidth; v.classList.add('on'); counted['d' + i] = 0; countUp(v, 'd' + i) } })
       if (title) title.textContent = TITLES[i] || ''
+      if (clock) clock.textContent = TIMES[i] || ''
     }
     var desktop = function () { return window.innerWidth > 920 }
     if ('IntersectionObserver' in window) {

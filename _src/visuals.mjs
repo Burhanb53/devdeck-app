@@ -7,7 +7,7 @@ export function hero({ ic, dlBtn, tick, REPO }) {
   return `<section class="hero"><div class="wrap">
   <a class="pill rise" style="--d:.05s" href="changelog.html"><span class="tag">v<span data-version>1.0.0</span></span><span>GitHub, Deployments and AI on every page</span>${ic('arrow-right')}</a>
   <h1 aria-label="Run your entire dev day from one window.">${words('Run your entire dev day')}<br>${words('from', 5)} <span class="w acc"><i style="--i:6">one</i></span> <span class="w acc"><i style="--i:7">window.</i></span></h1>
-  <p class="lead rise" style="--d:.7s">DevDeck is the desktop command center for developers and DevOps engineers. Pull requests, deployments, servers, databases, clusters, clouds, alerts and AI agents, in one fast Windows app that keeps your data on your PC.</p>
+  <p class="lead rise" style="--d:.7s">Pull requests, deployments, servers, databases and AI agents in one fast Windows app. Free, and your data never leaves your PC.</p>
   <div class="cta rise" style="--d:.85s">${dlBtn()}<a class="btn lg" href="#story">${ic('play')} See how it works</a></div>
   <div class="meta rise" style="--d:1s"><span>${tick} Free, no account</span><span>${tick} No admin rights</span><span>${tick} Nothing leaves your PC</span></div>
   <div class="deck-wrap rise" style="--d:1.1s">
@@ -90,45 +90,51 @@ function vAI(ic) {
 </div>`
 }
 
-export function story({ ic }) {
-  const steps = [
-    { t: 'Review and merge without the browser', p: 'Open the pull request, read the real diff, comment on a line, watch the checks and merge with the method you choose. It uses your own gh login, so DevDeck never sees a token.', b: ['Approve, request changes, squash / merge / rebase', 'Issues, releases, Actions runs and notifications', 'AI review of the diff on request'], v: vPR(ic) },
-    { t: 'Ship it, and take it back in one click', p: 'Vercel, Netlify, Render, Cloudflare Pages and Fly.io in a single list. Redeploy, roll back or cancel. Production always asks you to type the project name first.', b: ['Alert when a deploy fails', 'Environment variable names only, never values', 'Runbooks for the multi-step releases'], v: vDep(ic) },
-    { t: 'Know about the problem before the client does', p: 'Live CPU, memory, disk and network for any server over SSH, with 30 days of history and alerts in the background. Uptime, certificates, Prometheus and incidents sit beside it.', b: ['No agent to install on the server', 'Windows toasts plus Slack, Teams or Discord webhooks', 'Servers, databases, clusters and clouds in one grid'], v: vSrv() },
-    { t: 'AI where you are already working', p: 'Bring your own model or coding agent. One button on every page explains logs, drafts replies and writes SQL. It strips secrets first and shows which provider gets the text.', b: ['Claude, Codex, Gemini, OpenAI, Ollama and more', 'Several accounts of each', 'Nothing is sent until you press it'], v: vAI(ic) }
-  ]
-  return `<section id="story" class="story-sec"><div class="wrap">
-  <div class="section-head fade"><div class="eyebrow">01 &middot; One window</div><h2>Four jobs you do every day. <span class="grad">One place to do them.</span></h2></div>
-  <div class="story">
-    <div class="story-steps">${steps.map((s, i) => `<article class="s-step${i === 0 ? ' active' : ''}" data-i="${i}">
-      <span class="s-num">0${i + 1}</span><h3>${s.t}</h3><p>${s.p}</p>
-      <ul class="checks">${s.b.map((x) => `<li>${x}</li>`).join('')}</ul>
-      <div class="vis-mob"><div class="frame-x">${s.v}</div></div></article>`).join('')}</div>
-    <div class="story-stage" aria-hidden="true"><div class="stage-frame beam"><div class="bar"><i></i><i></i><i></i><span id="stage-title">GitHub</span></div>
-      <div class="stage-body">${steps.map((s, i) => `<div class="stage-vis${i === 0 ? ' on' : ''}" data-i="${i}">${s.v}</div>`).join('')}</div>
-      <div class="stage-dots">${steps.map((_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div></div></div>
+function vPlan() {
+  return `<div class="vis v-plan">
+  <div class="v-head"><b>Today</b><span class="v-dim">3 due, 1 overdue</span><span class="tagx ok">32h 26m this week</span></div>
+  <div class="tasks">
+    <div class="task hot" style="--k:0"><i class="cb"></i><div><b>Fix checkout tax rounding</b><small>Northwind Bakery &middot; due today</small></div><span class="prio">high</span></div>
+    <div class="task" style="--k:1"><i class="cb"></i><div><b>Renew SSL on shop.example.com</b><small>Acme Labs &middot; 2 days</small></div><span class="prio mid">med</span></div>
+    <div class="task" style="--k:2"><i class="cb"></i><div><b>Backup Postgres to S3</b><small>Globex &middot; Friday</small></div><span class="prio low">low</span></div>
   </div>
-</div></section>`
+  <div class="timer"><span class="rec"></span><div><small>Timer running</small><b>00:12:44</b></div><span class="v-dim">Fix checkout tax rounding</span></div>
+</div>`
+}
+function vRep() {
+  const h = [40, 72, 58, 88, 64, 30, 12]
+  return `<div class="vis v-rep">
+  <div class="v-head"><b>Weekly report</b><span class="tagx ok">drafted from your work</span></div>
+  <div class="bars7">${h.map((v, i) => `<div style="--i:${i}"><span style="--h:${v}%"></span><em>${'MTWTFSS'[i]}</em></div>`).join('')}</div>
+  <div class="doc">
+    <p class="tl" style="--k:0"><span>- Fixed checkout tax rounding (3 commits)</span></p>
+    <p class="tl" style="--k:1"><span>- Deployed web-app v183 to production</span></p>
+    <p class="tl" style="--k:2"><span>- Resolved disk alert on web-01</span></p>
+    <p class="tl tot" style="--k:3"><span>Total 32h 26m &middot; Northwind Bakery</span></p>
+  </div>
+  <div class="v-actions"><span class="btnx">Copy Markdown</span><span class="btnx merge"><em>Export CSV</em></span></div>
+</div>`
 }
 
-// ---------------------------------------------------------------- animated bento
-export function bento({ ic }) {
-  const pods = Array.from({ length: 30 }, (_, i) => `<i style="--d:${((i * 37) % 17) / 3}s"${i === 7 || i === 19 ? ' class="x"' : ''}></i>`).join('')
-  const bars = Array.from({ length: 40 }, (_, i) => `<i style="--h:${70 + ((i * 53) % 30)}%;--d:${i * 40}ms"${i === 27 ? ' class="bad"' : ''}></i>`).join('')
-  const prov = ['OpenAI', 'Anthropic', 'Gemini', 'Claude Code', 'Codex', 'Ollama', 'Groq', 'OpenRouter']
-  const cost = [['Jul', 38, 22], ['Aug', 46, 25], ['Sep', 52, 31], ['Oct', 48, 28], ['Nov', 61, 33], ['Dec', 57, 30]]
-  return `<div class="bento">
-    <div class="card tilt w4 fade"><span class="kicker">GitHub</span><h3>Pull requests, issues and Actions</h3><p>Review a real diff with line comments, merge, cut releases, re-run workflows and clear notifications.</p><div class="pic"><div class="shot"><img src="assets/shots/github-pr.png" alt="GitHub pull request in DevDeck" loading="lazy" width="1774" height="1030"></div></div></div>
-    <div class="card tilt fade"><span class="kicker">Kubernetes</span><h3>Pods at a glance</h3><p>Rollouts, live logs across replicas, Helm and dry-run apply. Production guarded.</p><div class="viz pods" aria-hidden="true">${pods}</div></div>
-    <div class="card tilt fade"><span class="kicker">Uptime &amp; SSL</span><h3>Down before they notice</h3><p>Checks, response times and certificate expiry, with webhooks to Slack, Teams and Discord.</p><div class="viz uptime" aria-hidden="true">${bars}</div><div class="viz-foot"><b>99.94%</b><span>last 40 checks</span></div></div>
-    <div class="card tilt fade"><span class="kicker">Databases</span><h3>Query, safely</h3><p>MySQL, Postgres, MongoDB, Redis, SQLite. Read-only by default.</p>
-      <div class="viz query" aria-hidden="true"><div class="qline"><span>SELECT client, total</span></div><div class="qline"><span>FROM invoices WHERE overdue</span></div>
-        <div class="qrows"><div><b>Northwind</b><span>$1,240</span></div><div><b>Acme Labs</b><span>$860</span></div><div><b>Globex</b><span>$415</span></div></div></div></div>
-    <div class="card tilt fade"><span class="kicker">Cloud costs</span><h3>AWS and Azure side by side</h3><p>Month so far, forecast and by service. Loaded only when you ask.</p>
-      <div class="viz cost" aria-hidden="true">${cost.map(([m, a, z], i) => `<div style="--i:${i}"><span class="b1" style="--h:${a}%"></span><span class="b2" style="--h:${z}%"></span><em>${m}</em></div>`).join('')}</div></div>
-    <div class="card tilt w3 fade"><span class="kicker">Deployments</span><h3>Every host in one list</h3><p>Redeploy, roll back and cancel across Vercel, Netlify, Render, Cloudflare Pages and Fly.io.</p><div class="pic"><div class="shot"><img src="assets/shots/deployments.png" alt="Deployments page" loading="lazy" width="1774" height="1030"></div></div></div>
-    <div class="card tilt w3 fade"><span class="kicker">AI</span><h3>Any provider, any coding agent</h3><p>Chat, compare models side by side and run agents inside your project. Several accounts of each.</p>
-      <div class="viz provs" aria-hidden="true">${prov.map((p, i) => `<span style="--i:${i}">${p}</span>`).join('')}</div>
-      <div class="viz-foot"><b>Compare</b><span>2 to 3 models, one prompt, time and tokens per second</span></div></div>
-  </div>`
+export function story({ ic }) {
+  const steps = [
+    { time: '09:00', title: 'Plan', t: 'Start with what needs you', p: 'Open DevDeck and see what is due, what is overdue and what is on fire. Press play on a task and the timer starts for that client.', v: vPlan() },
+    { time: '11:00', title: 'AI workspace', t: 'Build with an AI beside you', p: 'Bring your own model or coding agent. One button explains a log, writes the SQL or drafts the commit. Secrets are stripped first, and it only sends when you press it.', v: vAI(ic) },
+    { time: '14:00', title: 'GitHub', t: 'Review and merge, right here', p: 'Read the real diff, comment on a line, watch the checks go green and merge. It uses your own gh login, so DevDeck never touches your token.', v: vPR(ic) },
+    { time: '15:30', title: 'Deployments', t: 'Ship it. Undo it in one click.', p: 'Vercel, Netlify, Render, Cloudflare and Fly.io in one list. Roll back in a click, but production always asks you to type the project name first.', v: vDep(ic) },
+    { time: '16:42', title: 'Servers', t: 'Hear about problems first', p: 'Live CPU, memory and disk for any server over SSH, with alerts in the background. You see it on your desktop before the client sees it on theirs.', v: vSrv() },
+    { time: '18:00', title: 'Reports', t: 'Close the day with a report', p: 'Stop the timer. DevDeck writes the stand-up or client report from your commits, tasks and hours. Copy it as Markdown or export the timesheet.', v: vRep() }
+  ]
+  return `<section id="story" class="story-sec"><div class="wrap">
+  <div class="section-head fade"><div class="eyebrow">One day, six moments</div><h2>Follow a day <span class="grad">with DevDeck.</span></h2><p>From the first task to the last report, nothing makes you leave the window.</p></div>
+  <div class="story">
+    <div class="story-steps">${steps.map((s, i) => `<article class="s-step${i === 0 ? ' active' : ''}" data-i="${i}" data-title="${s.title}">
+      <span class="s-num"><b>${s.time}</b></span><h3>${s.t}</h3><p>${s.p}</p>
+      <div class="vis-mob"><div class="frame-x">${s.v}</div></div></article>`).join('')}</div>
+    <div class="story-stage" aria-hidden="true"><div class="stage-frame beam"><div class="bar"><i></i><i></i><i></i><span id="stage-title">Plan</span></div>
+      <div class="stage-body">${steps.map((s, i) => `<div class="stage-vis${i === 0 ? ' on' : ''}" data-i="${i}">${s.v}</div>`).join('')}</div>
+      <div class="stage-dots">${steps.map((_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div></div>
+      <div class="clock" aria-hidden="true"><b id="stage-clock">09:00</b></div></div>
+  </div>
+</div></section>`
 }

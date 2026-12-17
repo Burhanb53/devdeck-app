@@ -3,7 +3,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { hero as heroHtml, story as storyHtml, bento as bentoHtml } from './visuals.mjs'
 import { CATS, MODULES, SAFETY, INTEGRATIONS, FAQ, PERSONAS } from './data.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -147,146 +146,8 @@ function modCard(m) {
   return `<a class="mod" href="features.html#m-${m.id}"><span class="mi">${ic(m.icon)}</span><span><b>${esc(m.name)}</b><small>${esc(m.short)}</small></span></a>`
 }
 
-function home() {
-  const tools = ['GitHub', 'Claude Code', 'Codex CLI', 'Gemini CLI', 'OpenAI', 'Anthropic', 'Ollama', 'Docker', 'Kubernetes', 'AWS', 'Azure', 'Vercel', 'Netlify', 'Render', 'Cloudflare', 'Fly.io', 'Slack', 'Microsoft 365']
-  const tools2 = ['Gmail', 'Jira', 'Linear', 'PagerDuty', 'Sentry', 'Prometheus', 'Grafana', 'Loki', 'MySQL', 'PostgreSQL', 'MongoDB', 'Redis', 'Opsgenie', 'Elasticsearch', 'Asana', 'Trello', 'ClickUp', 'WireGuard']
-  const pill = (t) => `<span class="tool"><b>${esc(t.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase())}</b>${esc(t)}</span>`
-  const tour = [
-    ['Overview', 'overview.png', '<b>Start the day with what needs you.</b> Failing checks, port conflicts, overdue tasks, unread mail and your week at a glance.'],
-    ['GitHub', 'github.png', '<b>Your GitHub inbox.</b> Reviews waiting on you, your open pull requests, assigned issues and notifications in one view.'],
-    ['Review a PR', 'github-pr.png', '<b>Read, discuss and decide.</b> Conversation, checks and reviewers, then approve, request changes or merge with the method you choose.'],
-    ['Code diff', 'github-diff.png', '<b>A real diff, with line comments.</b> Click a line number to comment right where the code is.'],
-    ['Deployments', 'deployments.png', '<b>Every deploy, every host.</b> Vercel, Netlify, Render and Cloudflare in one list with redeploy and rollback.'],
-    ['AI workspace', 'ai.png', '<b>Bring your own AI.</b> Claude Code, Codex, Gemini or any API key, working inside your project.'],
-    ['Clients & tasks', 'clients.png', '<b>Client work without the spreadsheet.</b> Tasks, hours, servers and logins together.'],
-    ['Time tracking', 'time.png', '<b>Track hours as you work.</b> A timer per client and task, weekly chart and a CSV timesheet.'],
-    ['Toolbox', 'toolbox.png', '<b>24 offline tools.</b> JSON, JWT, regex, cron, hashes and more, without pasting anything into a website.']
-  ]
-  const explorer = CATS.map((c, i) => `<div class="panel${i === 0 ? ' on' : ''}" data-panel="x-${c.id}"><div class="explorer-grid">${MODULES.filter((m) => m.cat === c.id).map(modCard).join('')}</div></div>`).join('')
-  const explorerTabs = CATS.map((c, i) => `<button type="button" data-tab="x-${c.id}"${i === 0 ? ' class="on"' : ''}>${ic(c.icon)}${c.name}</button>`).join('')
-  const personaTabs = PERSONAS.map((p, i) => `<button type="button" data-tab="p-${p.id}"${i === 0 ? ' class="on"' : ''}>${ic(p.icon)}${p.label}</button>`).join('')
-  const personaPanels = PERSONAS.map((p, i) => `<div class="panel split${i === 0 ? ' on' : ''}" data-panel="p-${p.id}">
-      <div class="txt"><h3 style="font-size:clamp(26px,3.2vw,38px);font-weight:750">${p.title}</h3><p>${p.text}</p>
-        <ul class="checks">${p.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>
-        <div class="mods">${p.modules.map((id) => `<a href="features.html#m-${id}">${ic(modOf(id).icon)}${modOf(id).name}</a>`).join('')}</div></div>
-      <div class="frame"><img src="assets/shots/${p.shot}" alt="${p.label}: DevDeck screenshot" width="1774" height="1030" loading="lazy"></div></div>`).join('')
-  const bentoIc = (n) => `<div class="fic">${ic(n)}</div>`
-  const jsonld = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'DevDeck', applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows 10, Windows 11', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Desktop command center for developers and DevOps engineers: GitHub, deployments, servers, databases, Docker, Kubernetes, AWS, Azure, monitoring, incidents, AI and client work in one app.', url: SITE })}</script>`
-
-  return head({ title: 'DevDeck: Desktop command center for developers & DevOps', desc: `One Windows app for GitHub, deployments, servers, databases, Docker, Kubernetes, AWS, Azure, monitoring, incidents, AI and client work. ${MODULES.length}+ tools. Free, local only, no account.`, page: 'index.html', extra: jsonld }) +
-    announce + nav('index.html') + `
-<main id="main">
-${heroHtml({ ic, dlBtn, tick, REPO })}
-
-<section class="tight"><div class="wrap">
-  <p class="logos-label">Works with the tools you already use</p>
-  <div class="marquee"><div class="track">${tools.map(pill).join('')}</div></div>
-  <div class="marquee rev"><div class="track">${tools2.map(pill).join('')}</div></div>
-</div></section>
-
-<section class="tight"><div class="wrap"><div class="stats fade">
-  <div><b data-count="${MODULES.length}" data-suffix="+">${MODULES.length}+</b><span>pages and tools</span></div>
-  <div><b data-count="60" data-suffix="+">60+</b><span>services you can connect</span></div>
-  <div><b data-count="0">0</b><span>accounts, sign-ups or servers</span></div>
-  <div><b data-count="100" data-suffix="%">100%</b><span>of your data on your PC</span></div>
-</div></div></section>
-
-<section class="divider"><div class="wrap">
-  <div class="section-head center fade"><div class="eyebrow">The problem</div><h2>Your dev day is split across <span class="grad">a dozen tabs and five terminals.</span></h2><p>GitHub here, the Vercel dashboard there, an SSH session, a database client, Grafana, Slack, a ticket board. DevDeck replaces the tab-hopping with one window and one search.</p></div>
-  <div class="ba fade">
-    <div class="col"><h3>Before</h3><p>Context switching all day.</p><div class="tabs-cloud">${['GitHub', 'Vercel', 'AWS console', 'Azure portal', 'Grafana', 'Postman', 'DB client', 'PuTTY / SSH', 'Docker Desktop', 'kubectl', 'Jira', 'PagerDuty', 'Gmail', 'Slack', 'Toggl', 'Password manager', 'JSON formatter', 'cPanel'].map((t) => `<span>${t}</span>`).join('')}</div></div>
-    <div class="col after"><h3>With DevDeck</h3><p>One window, one command bar, production clearly marked.</p><div class="tabs-cloud">${['Pull requests', 'Deployments', 'Cloud health', 'Servers', 'Databases', 'Kubernetes', 'Monitoring', 'Incidents', 'Inbox', 'Slack', 'API client', 'Runbooks', 'Time tracking', 'Vault', 'Toolbox', 'AI on every page'].map((t) => `<span>${t}</span>`).join('')}</div></div>
-  </div>
-</div></section>
-
-<section id="solutions" class="divider"><div class="wrap">
-  <div class="section-head center fade"><div class="eyebrow">Solutions</div><h2>Built for the way <span class="grad">you actually work.</span></h2><p>Pick your role. Every page is there for everyone, but these are where each of you will spend the day.</p></div>
-  <div class="seg-wrap"><div class="seg" role="tablist" data-tabs="persona">${personaTabs}</div></div>
-  <div data-panels="persona">${personaPanels}</div>
-</div></section>
-
-${storyHtml({ ic })}
-
-<section id="features" class="divider"><div class="wrap">
-  <div class="section-head center fade"><div class="eyebrow">02 &middot; Highlights</div><h2>Everything in one place, <span class="grad">done properly.</span></h2><p>Each page replaces a tool, a dashboard or a login you used to open separately. Pages for tools you do not use stay quiet.</p></div>
-  ${bentoHtml({ ic })}
-  <p class="center" style="margin-top:34px"><a class="btn lg" href="features.html">Explore all ${MODULES.length} features ${ic('arrow-right')}</a></p>
-</div></section>
-
-<section id="tour" class="divider"><div class="wrap">
-  <div class="section-head center fade"><div class="eyebrow">Product tour</div><h2>See it in action.</h2><p>Click a tab, or just watch.</p></div>
-  <div class="tour fade">
-    <div class="tour-tabs">${tour.map(([t, , cap]) => `<button type="button" data-cap="${esc(cap)}">${esc(t)}<span class="prog"></span></button>`).join('')}</div>
-    <div class="tour-view">${tour.map(([t, f], i) => `<div class="tour-slide"><div class="window"><div class="bar"><i></i><i></i><i></i><span>DevDeck &middot; ${esc(t)}</span></div><img src="assets/shots/${f}" alt="DevDeck ${esc(t)}" width="1774" height="1030"${i ? ' loading="lazy"' : ''}></div></div>`).join('')}</div>
-    <p class="tour-cap"></p>
-  </div>
-</div></section>
-
-<section class="divider"><div class="wrap split">
-  <div class="txt fade"><div class="eyebrow">AI everywhere</div><h2>Bring your own AI. <span class="grad">Use it on every page.</span></h2>
-    <p>DevDeck isn't tied to one vendor. Use the coding agents you already pay for, or add a key from OpenAI, Google, Anthropic, OpenRouter, Groq, Mistral or a free local Ollama model. Then one button appears wherever it helps.</p>
-    <ul class="checks"><li>Summarize an email, draft a reply, write a Slack message</li><li>Review a pull request, write release notes, issues and commit messages</li><li>Write SQL from plain words, explain logs and firing alerts, draft post-mortems</li><li>Several accounts: work and personal keys, several Claude and Codex logins</li><li>Nothing is sent until you press it; passwords and tokens are stripped first</li></ul></div>
-  <div class="frame fade"><img src="assets/shots/ai.png" alt="AI workspace with engine picker" width="1774" height="1030" loading="lazy"></div>
-</div></section>
-
-<section class="divider"><div class="wrap">
-  <div class="section-head center fade"><div class="eyebrow">Every function</div><h2>${MODULES.length} pages. <span class="grad">Nothing hidden.</span></h2><p>Browse everything DevDeck does by area. Click any card for the full list of what it can do.</p></div>
-  <div class="seg-wrap"><div class="seg" role="tablist" data-tabs="explorer">${explorerTabs}</div></div>
-  <div data-panels="explorer">${explorer}</div>
-  <p class="center" style="margin-top:34px"><a class="btn" href="features.html">Open the full feature catalog ${ic('arrow-right')}</a></p>
-</div></section>
-
-<section class="divider"><div class="wrap">
-  <div class="section-head center fade"><div class="eyebrow">A day with DevDeck</div><h2>From request to <span class="grad">deployed fix.</span></h2><p>The whole loop without leaving the window.</p></div>
-  <div class="steps5 fade">
-    <div class="st"><h3>A request arrives</h3><p>Add it as a task under the client with a due date. The overview shows what is due today.</p><em>Clients &amp; tasks</em></div>
-    <div class="st"><h3>Start working</h3><p>Press play on the card to start the timer, open the project in your editor and start its dev server.</p><em>Time &middot; Projects &middot; Terminal</em></div>
-    <div class="st"><h3>Build &amp; debug</h3><p>Query the database read-only, hit the API, read logs, free a busy port, ask an AI agent in your repo.</p><em>Databases &middot; API &middot; Logs &middot; Ports &middot; AI</em></div>
-    <div class="st"><h3>Review &amp; ship</h3><p>Review and merge the PR, watch Actions, deploy, and roll back with one click if needed.</p><em>GitHub &middot; CI/CD &middot; Deployments</em></div>
-    <div class="st"><h3>Watch &amp; report</h3><p>Uptime, alerts and incidents keep running from the tray. Stop the timer and send the weekly report.</p><em>Monitoring &middot; Incidents &middot; Reports</em></div>
-  </div>
-</div></section>
-
-<section id="security" class="divider"><div class="wrap">
-  <div class="section-head center fade"><div class="eyebrow">Safety &amp; privacy</div><h2>Powerful, but <span class="grad">careful by design.</span></h2><p>DevDeck can restart a server or merge a PR, so it was built so that nothing risky ever happens by accident.</p></div>
-  <div class="safe-grid">${SAFETY.map((s) => `<div class="card fade"><div class="fic">${ic(s.icon)}</div><h3>${s.title}</h3><p>${s.text}</p></div>`).join('')}</div>
-  <p class="center" style="margin-top:30px"><a class="link" href="privacy.html">Read the full list of network calls ${ic('arrow-right')}</a></p>
-</div></section>
-
-<section class="divider"><div class="wrap">
-  <div class="section-head center fade"><div class="eyebrow">Integrations</div><h2>Connects to what <span class="grad">you already run.</span></h2><p>Through your own CLIs, tokens and logins. Each credential only goes to its own service.</p></div>
-  <div class="integ">${INTEGRATIONS.map(([h, list]) => `<div class="card fade"><h3>${h}</h3><div class="minilist">${list.map((t) => `<span class="pillx">${esc(t)}</span>`).join('')}</div></div>`).join('')}</div>
-</div></section>
-
-<section id="pricing" class="divider"><div class="wrap">
-  <div class="section-head center fade"><div class="eyebrow">Pricing</div><h2>Simple. <span class="grad">It's free.</span></h2><p>No tiers, no seats, no usage limits, no trial that ends.</p></div>
-  <div class="price-wrap fade">
-    <div class="price"><span class="badge brand">DevDeck for Windows</span><div class="amt">$0<small>forever</small></div><p class="muted">For personal and commercial work.</p>
-      <ul class="checks"><li>All ${MODULES.length}+ pages and every integration</li><li>Unlimited servers, databases, clusters, accounts and clients</li><li>AI buttons with your own provider or a free local model</li><li>Background monitors and Windows notifications</li><li>Free updates; your data is kept between versions</li></ul>
-      ${dlBtn('primary lg', 'Download for Windows')}</div>
-    <div class="price-side">
-      <div class="card"><div class="fic">${ic('users')}</div><h3>For teams &amp; IT</h3><p>MSI package for Intune, Group Policy or SCCM, silent per-user install, no admin rights and no calls home. <a class="link" href="docs.html#it">Deployment guide</a></p></div>
-      <div class="card"><div class="fic">${ic('lock')}</div><h3>No data collected</h3><p>There is no DevDeck backend, no account and no telemetry. You use it at your own risk, as stated in the <a class="link" href="privacy.html#license">license</a>.</p></div>
-      <div class="card"><div class="fic">${ic('monitor')}</div><h3>Platform</h3><p>Windows 10 and 11 (64-bit). macOS and Linux are not available yet.</p></div>
-    </div>
-  </div>
-</div></section>
-
-<section id="faq" class="divider"><div class="wrap">
-  <div class="section-head center fade"><div class="eyebrow">FAQ</div><h2>Questions, answered.</h2></div>
-  <div class="faq fade">${FAQ.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
-  <p class="center" style="margin-top:26px"><a class="link" href="docs.html#faq">More answers in the docs ${ic('arrow-right')}</a></p>
-</div></section>
-
-<section><div class="wrap"><div class="final fade">
-  <h2>Put your whole dev day <span class="grad">in one window.</span></h2>
-  <p>Free, about two minutes to set up, and nothing leaves your PC.</p>
-  <div class="cta">${dlBtn()}<a class="btn lg" href="docs.html">Read the docs</a></div>
-  <div class="meta" style="margin-top:20px;color:var(--faint);font-size:13.5px">Version <span data-version>1.0</span> &middot; <span data-exe-size>120 MB</span> &middot; Windows 10 &amp; 11</div>
-</div></div></section>
-</main>
-` + footer()
-}
+import { home as homeFn } from './home.mjs'
+const home = () => homeFn({ head, nav, footer, announce, dlBtn, tick, ic, esc, modCard, REPO, SITE })
 
 function features() {
   const sections = CATS.map((c) => {
