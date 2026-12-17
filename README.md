@@ -9,3 +9,9 @@ Windows 10 / 11. Free. No account. Your data stays on your PC.
 
 This repository hosts the website and the installers. Report problems in
 [Issues](https://github.com/Burhanb53/devdeck-app/issues).
+
+## Editing the website
+The pages are generated from `_src/data.mjs` (feature catalog, FAQ, integrations) and `_src/build.mjs` (templates).
+Edit those, then run `node _src/build.mjs` to rewrite the HTML files. Docs and privacy text live in `_src/content/`.
+Icons come from `lucide-react` in the DevDeck app folder (set `LUCIDE_DIR` to override). Styles: `assets/app.css`;
+behaviour: `assets/fx.js`; release data from the GitHub API: `assets/site.js`.

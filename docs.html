@@ -1,60 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Docs · DevDeck</title>
-<meta name="description" content="Install, update, uninstall and use DevDeck. Answers to common questions.">
-<meta name="theme-color" content="#0c0c0d">
+<title>DevDeck documentation: install, set up and use every feature</title>
+<meta name="description" content="Install DevDeck, finish setup and learn GitHub, deployments, AI, servers, databases, Kubernetes, runbooks, monitoring and safety rules.">
+<link rel="canonical" href="https://burhanb53.github.io/devdeck-app/docs.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DevDeck documentation: install, set up and use every feature">
+<meta property="og:description" content="Install DevDeck, finish setup and learn GitHub, deployments, AI, servers, databases, Kubernetes, runbooks, monitoring and safety rules.">
+<meta property="og:image" content="https://burhanb53.github.io/devdeck-app/assets/shots/overview.png">
+<meta property="og:url" content="https://burhanb53.github.io/devdeck-app/docs.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07080c">
 <link rel="icon" href="assets/icon.png">
-<link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/pro.css">
+<link rel="stylesheet" href="assets/app.css">
+<script>try{var t=localStorage.getItem('dd-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('js')</script>
+
 </head>
 <body>
-
-<nav class="nav">
+<a class="skip" href="#main">Skip to content</a>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/icon.png" alt="">DevDeck</a>
-    <div class="nav-links">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="28" height="28">DevDeck</a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false">Product <svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="mega"><div class="mega-in"><a href="features.html#cat-dev"><span class="mi"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M18 19a5 5 0 0 1-5-5v8"/><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5"/><circle cx="13" cy="12" r="2"/><circle cx="20" cy="19" r="2"/></svg></span><span><b>Develop</b><small>Your code, repos, pull requests, APIs and local environment.</small></span></a><a href="features.html#cat-ship"><span class="mi"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg></span><span><b>Deploy & cloud</b><small>Containers, clusters, clouds, deployments and runbooks.</small></span></a><a href="features.html#cat-ops"><span class="mi"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span><span><b>Operate & monitor</b><small>Servers, databases, uptime, logs, alerts and incidents.</small></span></a><a href="features.html#cat-ai"><span class="mi"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg></span><span><b>AI</b><small>Any model, any coding agent, on every page.</small></span></a><a href="features.html#cat-comm"><span class="mi"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></span><span><b>Communicate</b><small>Mail, chat, meetings and company Microsoft 365.</small></span></a><a href="features.html#cat-biz"><span class="mi"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><span><b>Client work</b><small>Clients, tasks, hours, reports and logins.</small></span></a><a href="features.html#cat-desk"><span class="mi"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></span><span><b>Desktop experience</b><small>The overview, command bar, widgets and team sharing.</small></span></a><a href="features.html"><span class="mi"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span><span><b>All 50 features</b><small>Search and browse every page of the app.</small></span></a></div></div>
+      </div>
       <a href="features.html">Features</a>
-      <a href="download.html">Download</a>
+      <a href="index.html#solutions">Solutions</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="docs.html" class="on" aria-current="page">Docs</a>
       <a href="changelog.html">Changelog</a>
-      <a href="docs.html">Docs</a>
-      <a href="docs.html#faq">FAQ</a>
-    </div>
+      <a href="https://github.com/Burhanb53/devdeck-app" rel="noopener" class="hide-desk">GitHub</a>
+      <a class="btn primary lg show-md" href="download.html"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Download for Windows</a>
+    </nav>
     <span class="spacer"></span>
-    <a class="btn primary sm hide-sm" href="download.html">Download</a>
-    <button class="menu-btn" aria-label="Menu">Menu</button>
+    <a class="icon-btn hide-md" href="https://github.com/Burhanb53/devdeck-app" rel="noopener" aria-label="DevDeck on GitHub"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+    <button class="icon-btn theme-btn" type="button" aria-label="Toggle light and dark theme"><svg class="ico sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ico moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    <a class="btn primary sm hide-md" href="download.html"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Download</a>
+    <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
   </div>
-</nav>
-
-<div class="wrap docs">
-  <aside class="toc">
-    <div class="h">Get started</div>
-    <a href="#install">Install</a>
-    <a href="#first-run">First run</a>
-    <a href="#shortcuts">Shortcuts</a>
-    <div class="h">Manage</div>
-    <a href="#update">Update</a>
-    <a href="#uninstall">Uninstall</a>
-    <a href="#data">Your data &amp; backups</a>
-    <a href="#it">For IT teams</a>
-    <div class="h">Use</div>
-    <a href="#github">GitHub</a>
-    <a href="#deployments">Deployments</a>
-    <a href="#ai">AI tools</a>
-    <a href="#ai-buttons">AI buttons</a>
-    <a href="#comms">Inbox, Slack &amp; Calendar</a>
-    <a href="#incidents">Incidents &amp; monitoring</a>
-    <a href="#cloud">Cloud &amp; networks</a>
-    <a href="#servers">Servers &amp; databases</a>
-    <a href="#safety">Safety rules</a>
-    <a href="#troubleshooting">Troubleshooting</a>
-    <a href="#faq">FAQ</a>
-  </aside>
-
-  <article class="prose">
-    <h2 id="install">Install</h2>
+</header>
+<main id="main"><div class="wrap docs">
+  <aside class="toc" id="d-toc" aria-label="Documentation"><div class="h">Get started</div><a href="#install">Install</a><a href="#first-run">First run</a><a href="#shortcuts">Shortcuts</a>
+    <div class="h">Manage</div><a href="#update">Update</a><a href="#uninstall">Uninstall</a><a href="#data">Your data &amp; backups</a><a href="#it">For IT teams</a>
+    <div class="h">Use</div><a href="#projects">Projects &amp; terminal</a><a href="#api">API client &amp; Toolbox</a><a href="#github">GitHub</a><a href="#deployments">Deployments</a><a href="#ai-buttons">AI buttons</a><a href="#comms">Inbox, Slack &amp; Calendar</a><a href="#incidents">Incidents &amp; monitoring</a><a href="#cloud">Cloud &amp; networks</a><a href="#ai">AI tools</a><a href="#servers">Servers &amp; databases</a><a href="#k8s">Docker &amp; Kubernetes</a><a href="#runbooks">Runbooks</a><a href="#clients">Client work</a><a href="#desktop">Widgets, command bar &amp; CLI</a>
+    <div class="h">Help</div><a href="#safety">Safety rules</a><a href="#troubleshooting">Troubleshooting</a><a href="#faq">FAQ</a></aside>
+  <article class="prose"><div class="eyebrow">Documentation</div>
+<h2 id="install">Install</h2>
     <ol>
       <li>Download <strong>DevDeck-Setup-&lt;version&gt;.exe</strong> from the <a href="download.html">download page</a>.</li>
       <li>Double-click it. If Windows shows <strong>"Windows protected your PC"</strong>, click <strong>More info</strong>, then <strong>Run anyway</strong>. This appears because the installer isn't code-signed yet.</li>
@@ -112,6 +107,20 @@ DevDeck-Setup-&lt;version&gt;.exe /S
 "%LOCALAPPDATA%\Programs\devdeck\Uninstall DevDeck.exe" /S</pre>
     <p>DevDeck needs no admin rights and makes no calls home. See <a href="privacy.html">Privacy</a> for the full list of network calls.</p>
 
+        <h2 id="projects">Projects &amp; terminal</h2>
+    <p><strong>Projects</strong> lists every repo and project folder DevDeck knows. Press <strong>Add project</strong> to add one folder, a parent folder (every sub-folder becomes a project) or to create a new one from a template (Next.js, Vite, Laravel, CodeIgniter, Express, Python).</p>
+    <ul>
+      <li>Open a project in VS Code, Cursor, a terminal, WSL, lazygit or Explorer.</li>
+      <li><strong>Run</strong> lists what the project can do (npm / pnpm / yarn scripts, composer, <code>php artisan serve</code>, Makefile targets, docker compose, Django). The output streams live into the <strong>Terminal</strong> page and any port it announces gets an Open button.</li>
+      <li>The Terminal page also opens real interactive SSH shells for your saved servers, with no password typing.</li>
+      <li><strong>Git</strong> shows every repo at once (branch, ahead / behind, changes, stashes) with bulk fetch and a safe fast-forward pull that never merges.</li>
+      <li>Removing a project only removes it from the list. DevDeck never deletes your files.</li>
+    </ul>
+
+    <h2 id="api">API client &amp; Toolbox</h2>
+    <p>The <strong>API client</strong> is a Postman-style tool: tabs, params, JSON / form / raw bodies, Bearer, Basic and API-key auth, cURL import and code snippets. Use <code>{{variables}}</code> from environments (Local, Staging, Production); mark a variable <strong>secret</strong> to encrypt it. Collections have folders, their own variables and auth, and import / export Postman v2.1. <strong>Tests</strong> check status, time, JSON values and headers, you can set variables from a response to chain requests, and <strong>Run collection</strong> runs them all.</p>
+    <p>The <strong>Toolbox</strong> has 24 offline tools: JSON, diff, regex, cron explainer, JWT decode, hashes, HMAC, Base64, URL, UUIDs, password and key generators, colour converter, chmod calculator and more. Nothing is sent to a website.</p>
+    
     <h2 id="github">GitHub</h2>
     <p>The <strong>GitHub</strong> page uses the GitHub CLI login you already have, so DevDeck never sees your token. If you have not signed in yet: <code>winget install GitHub.cli</code>, then <code>gh auth login</code> in a terminal.</p>
     <ul>
@@ -178,6 +187,31 @@ DevDeck-Setup-&lt;version&gt;.exe /S
       <li><strong>Databases</strong>: imported connections start read-only. Connections marked production ask you to type a confirmation before any write. Restores always take a safety backup first.</li>
     </ul>
 
+    
+    <h2 id="k8s">Docker &amp; Kubernetes</h2>
+    <p><strong>Docker</strong> groups containers by compose project (Up / Down for the whole project, logs, start, stop, restart) and lists images, volumes and networks. <strong>Kubernetes</strong> uses your own kubectl contexts and installs nothing in the cluster: nodes, pods, deployments, services, ingresses, jobs and more, with live logs across all pods of a workload, rollout history and rollback, scale, rolling restart, cordon, port forwards, Helm releases and Apply YAML with a server-side dry run first.</p>
+    <p>Clusters named prod, production, prd or live are marked <strong>PRODUCTION</strong> and every change needs the cluster name typed. DevDeck passes <code>--context</code> on each command so your own terminals never switch cluster.</p>
+
+    <h2 id="runbooks">Runbooks</h2>
+    <p>A runbook is a saved list of steps: a local command, an SSH command, kubectl, an HTTP call, a confirmation, a wait or a note. Use variables, watch live output, retry from the failed step and read the run history. Runbooks can be shared with teammates through <strong>Team sharing</strong>, which never includes secrets.</p>
+
+    <h2 id="clients">Client work</h2>
+    <ul>
+      <li><strong>Clients &amp; tasks</strong>: a Kanban board per client with priority and due dates. Press play on a card to start the timer.</li>
+      <li><strong>Time tracking</strong>: starting a timer stops the running one. Export a CSV timesheet for invoicing.</li>
+      <li><strong>Reports</strong>: stand-up, weekly, client and invoice drafts from commits, time and tasks, as Markdown or CSV.</li>
+      <li><strong>Vault</strong>: client logins encrypted with Windows DPAPI. Copy clears the clipboard after 30 seconds.</li>
+      <li><strong>Domains &amp; SSL</strong>: warnings 14 days before a certificate and 30 days before a registration expires.</li>
+    </ul>
+
+    <h2 id="desktop">Widgets, command bar &amp; CLI</h2>
+    <ul>
+      <li><strong>Command bar</strong> (<kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd>) works from any app: open a project, stop a container, free a port, run a runbook or copy a password.</li>
+      <li><strong>Desktop widgets</strong> are small always-on-top panels: this PC, servers, Docker, services, quick actions, timer, Claude usage, dev servers, alerts, today's tasks, CI/CD, sticky note and clock.</li>
+      <li><strong>Team sharing</strong> exports your servers, connections, API collections, runbooks and checks to a file without secrets.</li>
+      <li>The <strong>dev CLI</strong> runs the same code from a terminal: <code>dev up &lt;project&gt;</code>, <code>dev ports</code>, <code>dev kill &lt;port&gt;</code>, <code>dev standup</code>, <code>dev review</code>, <code>dev backup</code>, <code>dev accounts</code>, <code>dev projects</code>.</li>
+    </ul>
+
     <h2 id="safety">Safety rules</h2>
     <ul>
       <li>Nothing that sends or deletes happens by itself: mail, chat messages, merges, deploys, rollbacks, deletions and releases all need a press on that item.</li>
@@ -215,18 +249,19 @@ DevDeck-Setup-&lt;version&gt;.exe /S
     <details><summary>Can DevDeck merge pull requests or deploy for me?</summary><div class="a"><p>Yes, when you press the button for that item. Merges, rollbacks and deploys are never automatic, and production changes need a typed confirmation.</p></div></details>
     <details><summary>Does the GitHub page see my token?</summary><div class="a"><p>No. It uses your GitHub CLI login. The token stays in the CLI.</p></div></details>
     <details><summary>Can my team use it?</summary><div class="a"><p>Yes. Each person installs it on their own PC. Use <strong>Team sharing</strong> to hand over servers, projects and runbooks without secrets. IT teams can roll out the MSI.</p></div></details>
-  </article>
-</div>
 
+  </article>
+</div></main>
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><a class="brand" href="index.html"><img src="assets/icon.png" alt="">DevDeck</a><p style="max-width:300px;margin-top:12px">One desktop app for projects, servers, databases, containers, AI agents and client work.</p></div>
-      <div><h4>Product</h4><a href="features.html">Features</a><a href="download.html">Download</a><a href="changelog.html">Changelog</a></div>
-      <div><h4>Help</h4><a href="docs.html">Documentation</a><a href="docs.html#uninstall">Uninstall</a><a href="docs.html#faq">FAQ</a><a href="https://github.com/Burhanb53/devdeck-app/issues">Report a problem</a></div>
-      <div><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="privacy.html#license">License</a></div>
+      <div><a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="28" height="28">DevDeck</a><p>The desktop command center for developers and DevOps engineers. 50+ tools in one fast window. Local only, no account.</p></div>
+      <div><h4>Product</h4><a href="features.html">Features</a><a href="index.html#solutions">Solutions</a><a href="index.html#pricing">Pricing</a><a href="download.html">Download</a><a href="changelog.html">Changelog</a></div>
+      <div><h4>Features</h4><a href="features.html#cat-dev">Develop</a><a href="features.html#cat-ship">Deploy & cloud</a><a href="features.html#cat-ops">Operate & monitor</a><a href="features.html#cat-ai">AI</a><a href="features.html#cat-comm">Communicate</a></div>
+      <div><h4>Resources</h4><a href="docs.html">Documentation</a><a href="docs.html#install">Install guide</a><a href="docs.html#troubleshooting">Troubleshooting</a><a href="docs.html#faq">FAQ</a><a href="https://github.com/Burhanb53/devdeck-app/issues">Report a problem</a></div>
+      <div><h4>Company</h4><a href="privacy.html">Privacy</a><a href="privacy.html#license">License</a><a href="https://github.com/Burhanb53/devdeck-app">GitHub</a><a href="https://github.com/Burhanb53/devdeck-app/releases">Releases</a></div>
     </div>
-    <div class="base"><span>&copy; <span data-year>2026</span> DevDeck</span><span>Made for developers, freelancers and DevOps.</span></div>
+    <div class="base"><span>&copy; <span data-year>2026</span> DevDeck. All rights reserved.</span><span>Made for developers, DevOps engineers and freelancers. Windows 10 / 11.</span></div>
   </div>
 </footer>
 <script src="assets/site.js"></script>

@@ -1,0 +1,37 @@
+    <h2 id="projects">Projects &amp; terminal</h2>
+    <p><strong>Projects</strong> lists every repo and project folder DevDeck knows. Press <strong>Add project</strong> to add one folder, a parent folder (every sub-folder becomes a project) or to create a new one from a template (Next.js, Vite, Laravel, CodeIgniter, Express, Python).</p>
+    <ul>
+      <li>Open a project in VS Code, Cursor, a terminal, WSL, lazygit or Explorer.</li>
+      <li><strong>Run</strong> lists what the project can do (npm / pnpm / yarn scripts, composer, <code>php artisan serve</code>, Makefile targets, docker compose, Django). The output streams live into the <strong>Terminal</strong> page and any port it announces gets an Open button.</li>
+      <li>The Terminal page also opens real interactive SSH shells for your saved servers, with no password typing.</li>
+      <li><strong>Git</strong> shows every repo at once (branch, ahead / behind, changes, stashes) with bulk fetch and a safe fast-forward pull that never merges.</li>
+      <li>Removing a project only removes it from the list. DevDeck never deletes your files.</li>
+    </ul>
+
+    <h2 id="api">API client &amp; Toolbox</h2>
+    <p>The <strong>API client</strong> is a Postman-style tool: tabs, params, JSON / form / raw bodies, Bearer, Basic and API-key auth, cURL import and code snippets. Use <code>{{variables}}</code> from environments (Local, Staging, Production); mark a variable <strong>secret</strong> to encrypt it. Collections have folders, their own variables and auth, and import / export Postman v2.1. <strong>Tests</strong> check status, time, JSON values and headers, you can set variables from a response to chain requests, and <strong>Run collection</strong> runs them all.</p>
+    <p>The <strong>Toolbox</strong> has 24 offline tools: JSON, diff, regex, cron explainer, JWT decode, hashes, HMAC, Base64, URL, UUIDs, password and key generators, colour converter, chmod calculator and more. Nothing is sent to a website.</p>
+    <!--SPLIT-->
+    <h2 id="k8s">Docker &amp; Kubernetes</h2>
+    <p><strong>Docker</strong> groups containers by compose project (Up / Down for the whole project, logs, start, stop, restart) and lists images, volumes and networks. <strong>Kubernetes</strong> uses your own kubectl contexts and installs nothing in the cluster: nodes, pods, deployments, services, ingresses, jobs and more, with live logs across all pods of a workload, rollout history and rollback, scale, rolling restart, cordon, port forwards, Helm releases and Apply YAML with a server-side dry run first.</p>
+    <p>Clusters named prod, production, prd or live are marked <strong>PRODUCTION</strong> and every change needs the cluster name typed. DevDeck passes <code>--context</code> on each command so your own terminals never switch cluster.</p>
+
+    <h2 id="runbooks">Runbooks</h2>
+    <p>A runbook is a saved list of steps: a local command, an SSH command, kubectl, an HTTP call, a confirmation, a wait or a note. Use variables, watch live output, retry from the failed step and read the run history. Runbooks can be shared with teammates through <strong>Team sharing</strong>, which never includes secrets.</p>
+
+    <h2 id="clients">Client work</h2>
+    <ul>
+      <li><strong>Clients &amp; tasks</strong>: a Kanban board per client with priority and due dates. Press play on a card to start the timer.</li>
+      <li><strong>Time tracking</strong>: starting a timer stops the running one. Export a CSV timesheet for invoicing.</li>
+      <li><strong>Reports</strong>: stand-up, weekly, client and invoice drafts from commits, time and tasks, as Markdown or CSV.</li>
+      <li><strong>Vault</strong>: client logins encrypted with Windows DPAPI. Copy clears the clipboard after 30 seconds.</li>
+      <li><strong>Domains &amp; SSL</strong>: warnings 14 days before a certificate and 30 days before a registration expires.</li>
+    </ul>
+
+    <h2 id="desktop">Widgets, command bar &amp; CLI</h2>
+    <ul>
+      <li><strong>Command bar</strong> (<kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd>) works from any app: open a project, stop a container, free a port, run a runbook or copy a password.</li>
+      <li><strong>Desktop widgets</strong> are small always-on-top panels: this PC, servers, Docker, services, quick actions, timer, Claude usage, dev servers, alerts, today's tasks, CI/CD, sticky note and clock.</li>
+      <li><strong>Team sharing</strong> exports your servers, connections, API collections, runbooks and checks to a file without secrets.</li>
+      <li>The <strong>dev CLI</strong> runs the same code from a terminal: <code>dev up &lt;project&gt;</code>, <code>dev ports</code>, <code>dev kill &lt;port&gt;</code>, <code>dev standup</code>, <code>dev review</code>, <code>dev backup</code>, <code>dev accounts</code>, <code>dev projects</code>.</li>
+    </ul>

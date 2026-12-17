@@ -6,24 +6,8 @@
   var API = 'https://api.github.com/repos/' + REPO + '/releases?per_page=50'
   var CACHE = 'devdeck-releases-v1'
 
-  // nav: mobile menu + current page
-  var btn = document.querySelector('.menu-btn')
-  var links = document.querySelector('.nav-links')
-  if (btn && links) btn.addEventListener('click', function () { links.classList.toggle('open') })
-  var here = location.pathname.split('/').pop() || 'index.html'
-  document.querySelectorAll('.nav-links a').forEach(function (a) {
-    if (a.getAttribute('href') === here) a.classList.add('on')
-  })
   var y = document.querySelector('[data-year]')
   if (y) y.textContent = String(new Date().getFullYear())
-
-  // reveal on scroll
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } })
-    }, { rootMargin: '0px 0px -8% 0px' })
-    document.querySelectorAll('.fade').forEach(function (el) { io.observe(el) })
-  } else document.querySelectorAll('.fade').forEach(function (el) { el.classList.add('in') })
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] })

@@ -1,0 +1,33 @@
+<h2>What DevDeck stores</h2>
+    <p>Your settings, projects, clients, tasks, time entries, server and database connections live as files in <code>%USERPROFILE%\.claude-hub</code> on your computer. Passwords, API keys and webhook URLs in those files are encrypted with Windows DPAPI, so only your Windows account on that PC can read them.</p>
+
+    <h2>What DevDeck does not do</h2>
+    <ul>
+      <li>No account, sign-up or login.</li>
+      <li>No analytics, telemetry, crash reporting or tracking of any kind.</li>
+      <li>No ads, and nothing is sold or shared.</li>
+    </ul>
+
+    <h2>What it connects to</h2>
+    <p>DevDeck only makes network calls when a feature you set up needs them:</p>
+    <ul>
+      <li>Your own servers (SSH/SFTP), databases, Kubernetes clusters and websites you add.</li>
+      <li>Domain registries (RDAP) for domains you add, to read expiry dates.</li>
+      <li>AI coding agents you installed (through their own CLI and login) and AI providers you add a key for, only when you send a message or press Test. A key is only sent to the host it was saved for.</li>
+      <li>GitHub through your own <code>gh</code> login (pull requests, issues, repositories, Actions, notifications, search, gists), and AWS and Azure through your own <code>aws</code> and <code>az</code> CLIs. DevDeck never sees those credentials. Anything that changes something happens only when you press that button.</li>
+      <li>Vercel, Netlify, Render, Cloudflare Pages and Fly.io, with the API token you add (Deployments). Each token only goes to its own service, over https, and redeploys or rollbacks happen only on a button press.</li>
+      <li>The mail servers (IMAP and SMTP) of accounts you add, Slack with your own token, Microsoft 365 through your own app registration, and the ICS calendar links you paste.</li>
+      <li>PagerDuty, Opsgenie, Sentry, Jira, Linear, Asana, Trello and ClickUp with your own token; your own Prometheus, Alertmanager, Grafana, Loki and Elasticsearch servers.</li>
+      <li>The AI provider you choose, when you press an AI button. The text is sent only on that press, passwords, tokens and private keys are removed first, and the window shows which provider receives it.</li>
+      <li>Webhook URLs you add (Slack, Teams, Discord or your own). They receive the alert title and text only.</li>
+      <li>The server speed test runs on your server, against Cloudflare's speed test, only when you press it.</li>
+    </ul>
+
+    <h2>This website</h2>
+    <p>This site is static and hosted on GitHub Pages. It sets no cookies and has no analytics. To show the latest version, your browser asks GitHub's public API for the release list. GitHub's <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> covers that request and the downloads.</p>
+
+    <h2 id="license">License</h2>
+    <p>DevDeck is free to download and use for personal and commercial work. It's provided "as is", without warranty of any kind. You use it at your own risk, especially for actions on production servers and databases. You may not resell or redistribute modified copies. &copy; <span data-year>2026</span> DevDeck. All rights reserved.</p>
+
+    <h2>Contact</h2>
+    <p>Questions or problems: <a href="https://github.com/Burhanb53/devdeck-app/issues">open an issue on GitHub</a>.</p>
