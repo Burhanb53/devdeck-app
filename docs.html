@@ -15,7 +15,7 @@
   <div class="wrap">
     <a class="brand" href="index.html"><img src="assets/icon.png" alt="">DevDeck</a>
     <div class="nav-links">
-      <a href="index.html#features">Features</a>
+      <a href="features.html">Features</a>
       <a href="download.html">Download</a>
       <a href="changelog.html">Changelog</a>
       <a href="docs.html">Docs</a>
@@ -39,8 +39,15 @@
     <a href="#data">Your data &amp; backups</a>
     <a href="#it">For IT teams</a>
     <div class="h">Use</div>
+    <a href="#github">GitHub</a>
+    <a href="#deployments">Deployments</a>
     <a href="#ai">AI tools</a>
+    <a href="#ai-buttons">AI buttons</a>
+    <a href="#comms">Inbox, Slack &amp; Calendar</a>
+    <a href="#incidents">Incidents &amp; monitoring</a>
+    <a href="#cloud">Cloud &amp; networks</a>
     <a href="#servers">Servers &amp; databases</a>
+    <a href="#safety">Safety rules</a>
     <a href="#troubleshooting">Troubleshooting</a>
     <a href="#faq">FAQ</a>
   </aside>
@@ -104,6 +111,59 @@ DevDeck-Setup-&lt;version&gt;.exe /S
 "%LOCALAPPDATA%\Programs\devdeck\Uninstall DevDeck.exe" /S</pre>
     <p>DevDeck needs no admin rights and makes no calls home. See <a href="privacy.html">Privacy</a> for the full list of network calls.</p>
 
+    <h2 id="github">GitHub</h2>
+    <p>The <strong>GitHub</strong> page uses the GitHub CLI login you already have, so DevDeck never sees your token. If you have not signed in yet: <code>winget install GitHub.cli</code>, then <code>gh auth login</code> in a terminal.</p>
+    <ul>
+      <li><strong>Overview</strong>: pull requests waiting for your review, your open pull requests, issues assigned to you and unread notifications.</li>
+      <li><strong>Pull requests</strong>: open one to read the conversation, the diff (click a line number to comment on it) and the checks. You can comment, approve, request changes, merge (squash, merge or rebase), update the branch, add labels and reviewers, mark draft or ready, close, reopen and delete the branch.</li>
+      <li><strong>Issues</strong>: comment, close (completed or not planned), assign to yourself, label, create.</li>
+      <li><strong>Repositories</strong>: README, branches (create, delete), commits with diffs, releases (create with auto-generated notes, delete), workflows you can run by hand, Actions secrets (names only; a value you type goes straight to GitHub and is not stored), Dependabot, code scanning and secret scanning alerts, repo settings, star, fork, clone and create.</li>
+      <li><strong>Actions, Notifications, Search, Gists</strong>: runs across a repo (cancel, re-run, re-run failed), your inbox (also as Windows alerts for review requests and mentions), search for code, repos, issues, commits and users, and your gists.</li>
+      <li>Use the account menu at the top if <code>gh</code> has several logins. DevDeck never deletes or archives repositories or changes visibility; do that on github.com.</li>
+    </ul>
+
+    <h2 id="deployments">Deployments</h2>
+    <p><strong>Deployments</strong> shows every deploy from Vercel, Netlify, Render and Cloudflare Pages, plus Fly.io (view only). Click <strong>Connect a service</strong> and paste an API token (the dialog links to where each service creates one; Cloudflare also needs your Account ID).</p>
+    <ul>
+      <li>Actions per deploy: <strong>Redeploy</strong>, <strong>Roll back to this deploy</strong>, <strong>Cancel build</strong>, open the site or the logs.</li>
+      <li>Anything that changes production needs the project name typed first.</li>
+      <li><strong>Environment variable names</strong> are listed, never their values.</li>
+      <li>Tokens are encrypted on your PC and only sent to that service. Turn the <strong>Alert</strong> box on a connection to get a notification when a deploy fails.</li>
+    </ul>
+
+    <h2 id="ai-buttons">AI buttons everywhere</h2>
+    <p>Once you add a provider in <strong>AI hub &gt; Providers</strong> (a free local Ollama works too) and set it as default, <strong>AI</strong> buttons appear across the app:</p>
+    <ul>
+      <li><strong>Inbox</strong>: Summarize, AI reply, Write with AI. <strong>Slack</strong>: draft a reply. <strong>GitHub</strong>: AI review of a pull request, summarize, reply to an issue, release notes, write a new issue or pull request.</li>
+      <li><strong>Databases</strong>: Write SQL from a plain-words request (it only sees table and column names, and the result goes into the editor without running) and Explain SQL. <strong>Git</strong>: Write commit message from your uncommitted changes. <strong>Reports</strong>: Polish with AI.</li>
+      <li><strong>Log search</strong>: Explain with AI. <strong>Monitoring</strong>: Why is this alert firing. <strong>Incidents</strong>: status update and post-mortem draft.</li>
+    </ul>
+    <p>A button sends text only when you press it. Passwords, tokens and private keys are removed first, and the window shows which provider receives it and whether that is a local model. You can edit the answer, copy it, ask again with a hint, or put it into the page. AI can be wrong, so check it before you send anything.</p>
+    <p><strong>Several accounts:</strong> add as many providers as you like (for example a work and a personal OpenAI key). For subscriptions, <strong>Claude accounts</strong> switches Claude logins, and <strong>AI hub &gt; Coding agents &gt; Codex accounts</strong> keeps several Codex CLI logins, each in its own folder.</p>
+
+    <h2 id="comms">Inbox, Slack, Microsoft 365 &amp; Calendar</h2>
+    <ul>
+      <li><strong>Inbox</strong>: add any IMAP mailbox (Gmail and Outlook need an app password; the page explains how). Read, search, compose, reply and move to Trash. Mail is sent or deleted only when you press the button.</li>
+      <li><strong>Slack</strong>: paste a token for your own Slack app (the page shows the manifest to create it). See unread DMs and mentions, reply and mark as read.</li>
+      <li><strong>Microsoft 365</strong>: sign in with your own Entra app registration (your IT admin may need to approve it) to read Outlook mail, Teams chats and your calendar, and send on a button press.</li>
+      <li><strong>Calendar</strong>: paste an ICS link (Google, Outlook, Apple, Nextcloud). Links are stored encrypted.</li>
+    </ul>
+
+    <h2 id="incidents">Incidents &amp; monitoring</h2>
+    <ul>
+      <li><strong>Incidents &amp; tickets</strong>: connect PagerDuty, Opsgenie, Sentry, Jira, Linear, Asana, Trello or ClickUp with your own token. Acknowledge, resolve, comment or move a ticket from DevDeck. <strong>Timeline &amp; post-mortems</strong> keeps a local incident log you can export as Markdown.</li>
+      <li><strong>Monitoring</strong>: add your Prometheus, Alertmanager and Grafana servers to see firing alerts, failing targets and run PromQL; silence an alert from here.</li>
+      <li><strong>Log search</strong>: query Loki, Elasticsearch / OpenSearch or AWS CloudWatch, save searches and follow live.</li>
+      <li><strong>Uptime &amp; SSL</strong>: site checks, certificate and domain expiry, and webhooks to Slack, Teams, Discord or your own URL (with a <strong>Post a message</strong> button).</li>
+    </ul>
+
+    <h2 id="cloud">Cloud &amp; networks</h2>
+    <ul>
+      <li><strong>AWS</strong>, <strong>Azure</strong> (VMs, apps, AKS, costs, Key Vault) and <strong>Kubernetes</strong> use the CLIs you have installed and logged in. <strong>Cloud health</strong> checks every profile, subscription and cluster in one grid, with a cost overview that loads only when you press it (AWS Cost Explorer bills a small fee per request).</li>
+      <li><strong>VPN &amp; tunnels</strong>: start WireGuard or OpenVPN profiles and keep SSH tunnels open. Servers can go through a jump host.</li>
+      <li><strong>Environments</strong>: group servers, databases and sites into dev, staging and production, with production marked everywhere.</li>
+    </ul>
+
     <h2 id="ai">AI tools</h2>
     <p>DevDeck works with the AI tools you choose:</p>
     <ul>
@@ -117,6 +177,13 @@ DevDeck-Setup-&lt;version&gt;.exe /S
       <li><strong>Databases</strong>: imported connections start read-only. Connections marked production ask you to type a confirmation before any write. Restores always take a safety backup first.</li>
     </ul>
 
+    <h2 id="safety">Safety rules</h2>
+    <ul>
+      <li>Nothing that sends or deletes happens by itself: mail, chat messages, merges, deploys, rollbacks, deletions and releases all need a press on that item.</li>
+      <li>Production databases are read-only until you confirm; production deploys and rollbacks need the project name typed; restores take a safety backup first; a row edit must affect exactly one row.</li>
+      <li>Secrets are encrypted with Windows DPAPI, never shown again, and only sent to the host they were saved for. Team-sharing exports never contain secrets.</li>
+    </ul>
+
     <h2 id="troubleshooting">Troubleshooting</h2>
     <h3>The window doesn't open</h3>
     <p>DevDeck may already be running in the tray. Click the icon near the clock (open the <strong>^</strong> overflow if you don't see it) or press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>D</kbd>.</p>
@@ -126,6 +193,12 @@ DevDeck-Setup-&lt;version&gt;.exe /S
     <p>The program isn't installed on that server, or it's only on the PATH for interactive logins. Run <code>command -v docker</code> in the Run box to check. DevDeck runs commands in a login shell, like a normal SSH session.</p>
     <h3>An AI agent gives no answer</h3>
     <p>Open the agent once in a terminal (AI workspace &gt; Open in terminal) and sign in. Headless use only works after that first login.</p>
+    <h3>GitHub page says "Sign in to GitHub"</h3>
+    <p>DevDeck uses the GitHub CLI. Run <code>gh auth login</code> in a terminal (install it with <code>winget install GitHub.cli</code>), then press <strong>Check again</strong>. If an organisation asks for SSO, run <code>gh auth refresh</code> and authorize it.</p>
+    <h3>AI buttons are missing</h3>
+    <p>They only show when an AI provider is set up. Add one in <strong>AI hub &gt; Providers</strong> (a free local Ollama works) and make sure it has a model selected.</p>
+    <h3>A deployment connection shows an error</h3>
+    <p>The token was refused or lacks access. Create a new token on that service, open the connection and save it again. For Cloudflare, also check the Account ID.</p>
     <h3>Something else</h3>
     <p>Open <strong>Docs &amp; help</strong> in the app (the ? button at the top of every page), or <a href="https://github.com/Burhanb53/devdeck-app/issues">report a problem</a>.</p>
 
@@ -137,6 +210,9 @@ DevDeck-Setup-&lt;version&gt;.exe /S
     <details><summary>Is there a Mac or Linux version?</summary><div class="a"><p>Not yet. DevDeck is Windows-only for now.</p></div></details>
     <details><summary>Which AI tools does it support?</summary><div class="a"><p>Claude Code, Codex CLI, Gemini CLI, Qwen Code, GitHub Copilot CLI, opencode and Aider as coding agents. Any OpenAI-compatible or Anthropic API as providers, including local Ollama and LM Studio models.</p></div></details>
     <details><summary>How do I get updates?</summary><div class="a"><p>Download the newest installer from the <a class="link" href="download.html">download page</a> and run it over your current version. Your data stays.</p></div></details>
+    <details><summary>Can I use several AI accounts?</summary><div class="a"><p>Yes. Add as many providers as you like in AI hub (for example a work and a personal key), switch Claude logins in Claude accounts, and add several Codex logins under Coding agents.</p></div></details>
+    <details><summary>Can DevDeck merge pull requests or deploy for me?</summary><div class="a"><p>Yes, when you press the button for that item. Merges, rollbacks and deploys are never automatic, and production changes need a typed confirmation.</p></div></details>
+    <details><summary>Does the GitHub page see my token?</summary><div class="a"><p>No. It uses your GitHub CLI login. The token stays in the CLI.</p></div></details>
     <details><summary>Can my team use it?</summary><div class="a"><p>Yes. Each person installs it on their own PC. Use <strong>Team sharing</strong> to hand over servers, projects and runbooks without secrets. IT teams can roll out the MSI.</p></div></details>
   </article>
 </div>
@@ -145,7 +221,7 @@ DevDeck-Setup-&lt;version&gt;.exe /S
   <div class="wrap">
     <div class="cols">
       <div><a class="brand" href="index.html"><img src="assets/icon.png" alt="">DevDeck</a><p style="max-width:300px;margin-top:12px">One desktop app for projects, servers, databases, containers, AI agents and client work.</p></div>
-      <div><h4>Product</h4><a href="index.html#features">Features</a><a href="download.html">Download</a><a href="changelog.html">Changelog</a></div>
+      <div><h4>Product</h4><a href="features.html">Features</a><a href="download.html">Download</a><a href="changelog.html">Changelog</a></div>
       <div><h4>Help</h4><a href="docs.html">Documentation</a><a href="docs.html#uninstall">Uninstall</a><a href="docs.html#faq">FAQ</a><a href="https://github.com/Burhanb53/devdeck-app/issues">Report a problem</a></div>
       <div><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="privacy.html#license">License</a></div>
     </div>

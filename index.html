@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DevDeck: one desktop app for your whole dev day</title>
-<meta name="description" content="DevDeck is a free Windows app for developers: projects, Git, servers, databases, Docker, Kubernetes, AWS, uptime, AI coding agents, logins and time tracking in one dark dashboard. Local only, no account.">
+<meta name="description" content="DevDeck is a free Windows app for developers: GitHub, deployments, servers, databases, Docker, Kubernetes, AWS and Azure, inbox, Slack, incidents, AI everywhere, logins and time tracking in one dark dashboard. Local only, no account.">
 <meta property="og:title" content="DevDeck: one desktop app for your whole dev day">
 <meta property="og:description" content="Projects, servers, databases, containers, AI agents and client work in one Windows app. Local only, no sign-up.">
 <meta property="og:image" content="assets/shots/overview.png">
@@ -18,7 +18,7 @@
   <div class="wrap">
     <a class="brand" href="index.html"><img src="assets/icon.png" alt="">DevDeck</a>
     <div class="nav-links">
-      <a href="index.html#features">Features</a>
+      <a href="features.html">Features</a>
       <a href="download.html">Download</a>
       <a href="changelog.html">Changelog</a>
       <a href="docs.html">Docs</a>
@@ -33,7 +33,7 @@
 <header class="hero wrap">
   <a class="pill" href="changelog.html"><span class="tag">New</span> Version <span data-version>1.0</span> is out. See what changed &rarr;</a>
   <h1>Your whole dev day, <span class="dim">in one window.</span></h1>
-  <p class="lead">DevDeck brings your projects, Git, servers, databases, containers, cloud, AI coding agents and client work into one fast desktop app. It lives in your tray and keeps everything on your PC.</p>
+  <p class="lead">DevDeck brings GitHub, deployments, servers, databases, containers, cloud, your inbox, Slack, incidents, AI and client work into one fast desktop app. Review a pull request, roll back a deploy or free a port without leaving it. It lives in your tray and keeps everything on your PC.</p>
   <div class="cta">
     <a class="btn primary lg" data-exe href="https://github.com/Burhanb53/devdeck-app/releases/latest">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>
@@ -48,10 +48,7 @@
 <section class="tight">
   <div class="wrap">
     <p class="eyebrow center" style="text-align:center">Works with the tools you already use</p>
-    <div class="tools">
-      <span class="tool"><b>CC</b>Claude Code</span><span class="tool"><b>CX</b>Codex CLI</span><span class="tool"><b>GC</b>Gemini CLI</span><span class="tool"><b>GH</b>GitHub Copilot CLI</span><span class="tool"><b>QC</b>Qwen Code</span><span class="tool"><b>AI</b>Any OpenAI-compatible API</span>
-      <span class="tool"><b>G</b>Git &amp; GitHub</span><span class="tool"><b>D</b>Docker</span><span class="tool"><b>K8</b>Kubernetes</span><span class="tool"><b>AWS</b>AWS</span><span class="tool"><b>My</b>MySQL</span><span class="tool"><b>Pg</b>PostgreSQL</span><span class="tool"><b>Mo</b>MongoDB</span><span class="tool"><b>R</b>Redis</span><span class="tool"><b>SSH</b>Any VPS / cPanel host</span><span class="tool"><b>VS</b>VS Code</span>
-    </div>
+    <div class="tools"><span class="tool"><b>CC</b>Claude Code</span><span class="tool"><b>CC</b>Codex CLI</span><span class="tool"><b>GC</b>Gemini CLI</span><span class="tool"><b>G</b>GitHub</span><span class="tool"><b>GC</b>GitHub Copilot CLI</span><span class="tool"><b>OA</b>OpenAI, Anthropic, Gemini APIs</span><span class="tool"><b>O</b>Ollama</span><span class="tool"><b>D</b>Docker</span><span class="tool"><b>K</b>Kubernetes</span><span class="tool"><b>A</b>AWS</span><span class="tool"><b>A</b>Azure</span><span class="tool"><b>V</b>Vercel</span><span class="tool"><b>N</b>Netlify</span><span class="tool"><b>R</b>Render</span><span class="tool"><b>C</b>Cloudflare</span><span class="tool"><b>S</b>Slack</span><span class="tool"><b>M3</b>Microsoft 365</span><span class="tool"><b>G/</b>Gmail / any IMAP</span><span class="tool"><b>J</b>Jira</span><span class="tool"><b>L</b>Linear</span><span class="tool"><b>P</b>PagerDuty</span><span class="tool"><b>S</b>Sentry</span><span class="tool"><b>P</b>Prometheus</span><span class="tool"><b>G</b>Grafana</span><span class="tool"><b>L</b>Loki</span><span class="tool"><b>M</b>MySQL</span><span class="tool"><b>P</b>PostgreSQL</span><span class="tool"><b>M</b>MongoDB</span><span class="tool"><b>R</b>Redis</span><span class="tool"><b>AV</b>Any VPS / cPanel host</span><span class="tool"><b>VC</b>VS Code</span></div>
   </div>
 </section>
 
@@ -63,16 +60,17 @@
       <p>Each page replaces a tool, a dashboard or a login you used to open separately. Pick what you need. Pages for tools you don't use stay quiet.</p>
     </div>
     <div class="grid g3">
-      <div class="card feature fade"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a6 6 0 0 0 6 6h3"/></svg></div><h3>Projects &amp; Git</h3><p>Every repo on your disk with its branch, changes and pull requests. Pull, push and switch in one click.</p><ul><li>Bulk fetch / fast-forward pull</li><li>GitHub Actions status</li><li>Env file checks</li></ul></div>
-      <div class="card feature fade"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg></div><h3>Servers over SSH</h3><p>Your clients' VPS and cPanel hosts with live CPU, RAM and disk. Run commands, browse files and open a terminal without logging in each time.</p><ul><li>SFTP file browser</li><li>Service and container actions</li><li>Alerts when a server is in trouble</li></ul></div>
-      <div class="card feature fade"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></div><h3>Databases</h3><p>MySQL, PostgreSQL, MongoDB, Redis and SQLite. Browse, query, edit a row, back up and restore.</p><ul><li>Production connections ask before writes</li><li>Scheduled backups</li><li>Schema compare</li></ul></div>
-      <div class="card feature fade"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10l-5 3.8L16.5 20 12 16.5 7.5 20 9 13.8 4 10l6.1-1.2z"/></svg></div><h3>AI workspace</h3><p>Chat, review your changes and write commit messages with Claude Code, Codex, Gemini, Qwen or any API key. You pick the tool.</p><ul><li>Resume past agent sessions</li><li>Stand-up from your commits</li><li>Keys stay encrypted on your PC</li></ul></div>
-      <div class="card feature fade"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div><h3>Docker, Kubernetes &amp; AWS</h3><p>Containers, compose stacks, pods, deployments, EC2, RDS, S3 and costs, using your own CLI logins.</p><ul><li>Logs and rollbacks</li><li>Production clusters marked</li><li>Never sees your cloud keys</li></ul></div>
-      <div class="card feature fade"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h3>Uptime, domains &amp; SSL</h3><p>Know a site is down or a certificate is about to expire before your client tells you.</p><ul><li>Slack, Teams, Discord webhooks</li><li>Domain expiry from the registry</li><li>Incident history</li></ul></div>
-      <div class="card feature fade"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div><h3>Clients, tasks &amp; time</h3><p>A small CRM for freelancers: clients, a task board, a timer and reports you can send.</p><ul><li>Hourly rates and invoices data</li><li>Weekly client reports</li><li>CSV export</li></ul></div>
-      <div class="card feature fade"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>Vault</h3><p>cPanel, FTP, registrar and admin logins in one searchable place, encrypted with your Windows account.</p><ul><li>Copy from the command bar</li><li>Never leaves your PC</li></ul></div>
-      <div class="card feature fade"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div><h3>Your machine</h3><p>Ports in use, local services like XAMPP, logs, dev tool versions and a toolbox of small helpers.</p><ul><li>Free a stuck port</li><li>Install missing tools with winget</li><li>API client and runbooks</li></ul></div>
+<div class="card feature fade"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a6 6 0 0 0 6 6h3"/></svg></div><h3>GitHub, without the browser</h3><p>Review and merge pull requests with a real diff, answer issues, cut releases, run workflows, read notifications and search code, all through your own gh login.</p><ul><li>Line comments, checks, merge methods</li><li>Branches, releases, Actions secrets</li><li>Security alerts</li></ul></div>
+<div class="card feature fade"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/></svg></div><h3>Deployments</h3><p>Vercel, Netlify, Render, Cloudflare Pages and Fly.io in one list with redeploy, rollback and failure alerts.</p><ul><li>Production needs the name typed</li><li>Env var names only</li></ul></div>
+<div class="card feature fade"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10l-5 3.8L16.5 20 12 16.5 7.5 20 9 13.8 4 10l6.1-1.2z"/></svg></div><h3>AI in every page</h3><p>Summarize an email, draft a reply, write SQL, explain logs, write a commit message or a post-mortem. One button, your provider, secrets stripped first.</p><ul><li>OpenAI, Claude, Gemini, local Ollama</li><li>Several Claude and Codex accounts</li></ul></div>
+<div class="card feature fade"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div><h3>Inbox, Slack, Teams & Calendar</h3><p>Mail from several accounts, Slack unread and replies, Microsoft 365 and a combined agenda.</p><ul><li>Reply and send on a button press</li></ul></div>
+<div class="card feature fade"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></div><h3>Incidents & monitoring</h3><p>PagerDuty, Opsgenie, Sentry, Jira, Linear, Asana, Trello, ClickUp, Prometheus, Grafana and Alertmanager, plus uptime, SSL and log search.</p><ul><li>Local timeline and post-mortems</li></ul></div>
+<div class="card feature fade"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg></div><h3>Servers & databases</h3><p>Any VPS over SSH (Linux, Windows, macOS, BSD) and MySQL, PostgreSQL, MongoDB, Redis and SQLite with safe production rules.</p><ul><li>Backups and schema compare</li><li>Jump hosts and tunnels</li></ul></div>
+<div class="card feature fade"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 0 1 0 9z"/></svg></div><h3>Docker, Kubernetes, AWS & Azure</h3><p>Containers, clusters, VMs, databases, costs and Key Vault with your own CLI logins, plus one cloud-health grid.</p><ul><li>Never sees your cloud keys</li></ul></div>
+<div class="card feature fade"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div><h3>Clients, tasks & time</h3><p>A small CRM for freelancers: tasks, a timer, rates, weekly reports and invoice data.</p><ul><li>AI polish for reports</li></ul></div>
+<div class="card feature fade"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>Vault & your machine</h3><p>Encrypted logins, ports, local services, logs, dev tools, an API client and a toolbox of small helpers.</p><ul><li>Free a stuck port in a click</li></ul></div>
     </div>
+    <p style="text-align:center;margin-top:28px"><a class="btn lg" href="features.html">See all features &rarr;</a></p>
   </div>
 </section>
 
@@ -87,6 +85,7 @@
         <li>Review uncommitted changes and write commit messages</li>
         <li>Resume Claude Code and Codex sessions where you left off</li>
         <li>Turn your commits into a stand-up in one click</li>
+        <li>AI buttons in the inbox, Slack, GitHub, databases, logs and reports</li>
       </ul>
     </div>
     <div class="frame fade"><img src="assets/shots/ai.png" alt="AI workspace with engine picker" loading="lazy"></div>
@@ -112,7 +111,7 @@
 <section class="divider">
   <div class="wrap">
     <div class="stats fade">
-      <div><b>30+</b><span>pages and tools</span></div>
+      <div><b>50+</b><span>pages and tools</span></div>
       <div><b>0</b><span>accounts or sign-ups</span></div>
       <div><b>100%</b><span>of your data on your PC</span></div>
       <div><b>2 min</b><span>from download to ready</span></div>
@@ -166,7 +165,7 @@
   <div class="wrap">
     <div class="cols">
       <div><a class="brand" href="index.html"><img src="assets/icon.png" alt="">DevDeck</a><p style="max-width:300px;margin-top:12px">One desktop app for projects, servers, databases, containers, AI agents and client work.</p></div>
-      <div><h4>Product</h4><a href="index.html#features">Features</a><a href="download.html">Download</a><a href="changelog.html">Changelog</a></div>
+      <div><h4>Product</h4><a href="features.html">Features</a><a href="download.html">Download</a><a href="changelog.html">Changelog</a></div>
       <div><h4>Help</h4><a href="docs.html">Documentation</a><a href="docs.html#uninstall">Uninstall</a><a href="docs.html#faq">FAQ</a><a href="https://github.com/Burhanb53/devdeck-app/issues">Report a problem</a></div>
       <div><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="privacy.html#license">License</a></div>
     </div>

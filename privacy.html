@@ -15,7 +15,7 @@
   <div class="wrap">
     <a class="brand" href="index.html"><img src="assets/icon.png" alt="">DevDeck</a>
     <div class="nav-links">
-      <a href="index.html#features">Features</a>
+      <a href="features.html">Features</a>
       <a href="download.html">Download</a>
       <a href="changelog.html">Changelog</a>
       <a href="docs.html">Docs</a>
@@ -51,7 +51,11 @@
       <li>Your own servers (SSH/SFTP), databases, Kubernetes clusters and websites you add.</li>
       <li>Domain registries (RDAP) for domains you add, to read expiry dates.</li>
       <li>AI coding agents you installed (through their own CLI and login) and AI providers you add a key for, only when you send a message or press Test. A key is only sent to the host it was saved for.</li>
-      <li>GitHub through your own <code>gh</code> login, and AWS through your own <code>aws</code> CLI. DevDeck never sees those credentials.</li>
+      <li>GitHub through your own <code>gh</code> login (pull requests, issues, repositories, Actions, notifications, search, gists), and AWS and Azure through your own <code>aws</code> and <code>az</code> CLIs. DevDeck never sees those credentials. Anything that changes something happens only when you press that button.</li>
+      <li>Vercel, Netlify, Render, Cloudflare Pages and Fly.io, with the API token you add (Deployments). Each token only goes to its own service, over https, and redeploys or rollbacks happen only on a button press.</li>
+      <li>The mail servers (IMAP and SMTP) of accounts you add, Slack with your own token, Microsoft 365 through your own app registration, and the ICS calendar links you paste.</li>
+      <li>PagerDuty, Opsgenie, Sentry, Jira, Linear, Asana, Trello and ClickUp with your own token; your own Prometheus, Alertmanager, Grafana, Loki and Elasticsearch servers.</li>
+      <li>The AI provider you choose, when you press an AI button. The text is sent only on that press, passwords, tokens and private keys are removed first, and the window shows which provider receives it.</li>
       <li>Webhook URLs you add (Slack, Teams, Discord or your own). They receive the alert title and text only.</li>
       <li>The server speed test runs on your server, against Cloudflare's speed test, only when you press it.</li>
     </ul>
@@ -71,7 +75,7 @@
   <div class="wrap">
     <div class="cols">
       <div><a class="brand" href="index.html"><img src="assets/icon.png" alt="">DevDeck</a><p style="max-width:300px;margin-top:12px">One desktop app for projects, servers, databases, containers, AI agents and client work.</p></div>
-      <div><h4>Product</h4><a href="index.html#features">Features</a><a href="download.html">Download</a><a href="changelog.html">Changelog</a></div>
+      <div><h4>Product</h4><a href="features.html">Features</a><a href="download.html">Download</a><a href="changelog.html">Changelog</a></div>
       <div><h4>Help</h4><a href="docs.html">Documentation</a><a href="docs.html#uninstall">Uninstall</a><a href="docs.html#faq">FAQ</a><a href="https://github.com/Burhanb53/devdeck-app/issues">Report a problem</a></div>
       <div><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="privacy.html#license">License</a></div>
     </div>
