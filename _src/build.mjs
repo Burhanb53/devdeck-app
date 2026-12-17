@@ -3,6 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { hero as heroHtml, story as storyHtml, bento as bentoHtml } from './visuals.mjs'
 import { CATS, MODULES, SAFETY, INTEGRATIONS, FAQ, PERSONAS } from './data.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -44,7 +45,7 @@ const modOf = (id) => MODULES.find((m) => m.id === id)
 // ------------------------------------------------------------------ shared chrome
 const THEME_INIT = `<script>try{var t=localStorage.getItem('dd-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('js')</script>`
 
-function head({ title, desc, page, image = 'assets/shots/overview.png', extra = '' }) {
+function head({ title, desc, page, image = 'assets/og/og-home.png', extra = '' }) {
   return `<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
@@ -54,14 +55,29 @@ function head({ title, desc, page, image = 'assets/shots/overview.png', extra = 
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${SITE}${page === 'index.html' ? '' : page}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="DevDeck">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(title)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}${image}">
 <meta property="og:url" content="${SITE}${page === 'index.html' ? '' : page}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${SITE}${image}">
+<meta name="application-name" content="DevDeck">
+<meta name="author" content="DevDeck">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#07080c">
-<link rel="icon" href="assets/icon.png">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/motion.css">
 ${THEME_INIT}
 ${extra}
 </head>
@@ -114,6 +130,7 @@ function footer() {
 </footer>
 <script src="assets/site.js"></script>
 <script src="assets/fx.js"></script>
+<script src="assets/motion.js"></script>
 </body>
 </html>
 `
@@ -156,22 +173,10 @@ function home() {
   const bentoIc = (n) => `<div class="fic">${ic(n)}</div>`
   const jsonld = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'DevDeck', applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows 10, Windows 11', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Desktop command center for developers and DevOps engineers: GitHub, deployments, servers, databases, Docker, Kubernetes, AWS, Azure, monitoring, incidents, AI and client work in one app.', url: SITE })}</script>`
 
-  return head({ title: 'DevDeck: the command center for developers and DevOps engineers', desc: `One Windows app for GitHub, deployments, servers, databases, Docker, Kubernetes, AWS, Azure, monitoring, incidents, AI and client work. ${MODULES.length}+ tools. Free, local only, no account.`, page: 'index.html', extra: jsonld }) +
+  return head({ title: 'DevDeck: Desktop command center for developers & DevOps', desc: `One Windows app for GitHub, deployments, servers, databases, Docker, Kubernetes, AWS, Azure, monitoring, incidents, AI and client work. ${MODULES.length}+ tools. Free, local only, no account.`, page: 'index.html', extra: jsonld }) +
     announce + nav('index.html') + `
 <main id="main">
-<section class="hero"><div class="wrap">
-  <a class="pill" href="changelog.html"><span class="tag">New</span><span>Version <span data-version>1.0</span>: GitHub, Deployments and AI everywhere</span>${ic('arrow-right')}</a>
-  <h1>The command center for <span class="grad">developers &amp; DevOps.</span></h1>
-  <p class="lead">DevDeck puts your repos, pull requests, deployments, servers, databases, clusters, clouds, alerts, inbox and AI agents in one fast desktop app. Review a PR, roll back a deploy or free a port without leaving it.</p>
-  <div class="cta">${dlBtn()}<a class="btn lg" href="#tour">${ic('play')} Take the tour</a></div>
-  <div class="meta"><span>${tick} Free forever</span><span>${tick} Windows 10 &amp; 11</span><span>${tick} No account, no admin rights</span><span>${tick} Your data stays on your PC</span></div>
-  <div class="stage fade">
-    <div class="chip c1"><span class="ci">${ic('git-merge')}</span><div><b>Pull request #214 merged</b><small>squash into main</small></div></div>
-    <div class="chip c2"><span class="ci">${ic('rocket')}</span><div><b>Production deploy ready</b><small>web-app, 74 s</small></div></div>
-    <div class="chip c3"><span class="ci">${ic('octagon-alert')}</span><div><b>Disk 91% on web-01</b><small>alert sent to Slack</small></div></div>
-    <div class="window"><div class="bar"><i></i><i></i><i></i><span>DevDeck</span></div><img src="assets/shots/overview.png" alt="DevDeck overview dashboard" width="1774" height="1030"></div>
-  </div>
-</div></section>
+${heroHtml({ ic, dlBtn, tick, REPO })}
 
 <section class="tight"><div class="wrap">
   <p class="logos-label">Works with the tools you already use</p>
@@ -200,19 +205,11 @@ function home() {
   <div data-panels="persona">${personaPanels}</div>
 </div></section>
 
+${storyHtml({ ic })}
+
 <section id="features" class="divider"><div class="wrap">
-  <div class="section-head center fade"><div class="eyebrow">Highlights</div><h2>Everything in one place, <span class="grad">done properly.</span></h2><p>Each page replaces a tool, a dashboard or a login you used to open separately. Pages for tools you don't use stay quiet.</p></div>
-  <div class="bento">
-    <div class="card w4 fade">${bentoIc('git-merge')}<span class="kicker">GitHub</span><h3>Pull requests without the browser</h3><p>Real diff with line comments, checks, reviewers, approve, request changes, merge (squash, merge, rebase), issues, releases, Actions and notifications. It uses your own gh login, so DevDeck never sees your token.</p><div class="pic"><div class="shot"><img src="assets/shots/github-pr.png" alt="GitHub pull request in DevDeck" loading="lazy" width="1774" height="1030"></div></div></div>
-    <div class="card fade">${bentoIc('sparkles')}<span class="kicker">AI</span><h3>Any model, any agent</h3><p>Claude Code, Codex, Gemini, Qwen, Copilot CLI, OpenAI, Anthropic, Groq, OpenRouter, Ollama. Several accounts of each.</p><div class="minilist"><span class="pillx">Chat</span><span class="pillx">Compare</span><span class="pillx">Agents</span></div></div>
-    <div class="card w3 fade">${bentoIc('rocket')}<span class="kicker">Deploy</span><h3>Every host, one list</h3><p>Vercel, Netlify, Render, Cloudflare Pages and Fly.io. Redeploy, roll back, cancel and get told when one fails. Production needs the project name typed.</p><div class="pic"><div class="shot"><img src="assets/shots/deployments.png" alt="Deployments page" loading="lazy" width="1774" height="1030"></div></div></div>
-    <div class="card w3 fade">${bentoIc('server')}<span class="kicker">Servers</span><h3>Live SSH dashboards</h3><p>CPU, RAM, disks, network, processes, services and Docker on any Linux, Windows, macOS or BSD server. History for 30 days and alerts when one is in trouble. No agent to install.</p><div class="minilist"><span class="pillx">Metrics</span><span class="pillx">SFTP</span><span class="pillx">Terminal</span><span class="pillx">Speed test</span><span class="pillx">Jump host</span><span class="pillx">Alerts</span></div></div>
-    <div class="card fade">${bentoIc('database')}<span class="kicker">Data</span><h3>Databases, guarded</h3><p>MySQL, PostgreSQL, MongoDB, Redis, SQLite. Read-only by default, backups, safe restore and schema compare.</p></div>
-    <div class="card fade">${bentoIc('boxes')}<span class="kicker">Kubernetes</span><h3>Clusters and rollouts</h3><p>Pods, live logs across replicas, rollbacks, Helm, dry-run apply. Production clusters guarded.</p></div>
-    <div class="card fade">${bentoIc('cloud')}<span class="kicker">Cloud</span><h3>AWS and Azure</h3><p>EC2, RDS, S3, Lambda, VMs, AKS, costs, Key Vault. One health grid for all of it.</p></div>
-    <div class="card w3 fade">${bentoIc('octagon-alert')}<span class="kicker">Incidents &amp; monitoring</span><h3>On-call in one pane</h3><p>PagerDuty, Opsgenie, Sentry, Jira, Linear, Asana, Trello and ClickUp, plus Prometheus, Grafana, Loki and uptime checks with webhooks to Slack, Teams and Discord.</p></div>
-    <div class="card w3 fade">${bentoIc('briefcase')}<span class="kicker">Client work</span><h3>Clients, tasks, time, logins</h3><p>Kanban per client, a tray timer, weekly reports and an encrypted vault for hosting, registrar and FTP logins. Domain and SSL expiry warnings before clients notice.</p></div>
-  </div>
+  <div class="section-head center fade"><div class="eyebrow">02 &middot; Highlights</div><h2>Everything in one place, <span class="grad">done properly.</span></h2><p>Each page replaces a tool, a dashboard or a login you used to open separately. Pages for tools you do not use stay quiet.</p></div>
+  ${bentoHtml({ ic })}
   <p class="center" style="margin-top:34px"><a class="btn lg" href="features.html">Explore all ${MODULES.length} features ${ic('arrow-right')}</a></p>
 </div></section>
 
@@ -303,7 +300,7 @@ function features() {
   }).join('')
   const toc = CATS.map((c) => `<div class="h">${c.name}</div>` + MODULES.filter((m) => m.cat === c.id).map((m) => `<a href="#m-${m.id}" data-for="m-${m.id}">${esc(m.name)}</a>`).join('')).join('')
   const chips = `<button type="button" class="on" data-filter="all">All</button>` + CATS.map((c) => `<button type="button" data-filter="${c.id}">${c.name}</button>`).join('')
-  return head({ title: `All ${MODULES.length} DevDeck features: every function of the app`, desc: 'The complete DevDeck feature catalog: GitHub, deployments, servers, databases, Docker, Kubernetes, AWS, Azure, monitoring, incidents, AI, inbox, Slack, client work and more.', page: 'features.html' }) +
+  return head({ title: `DevDeck Features: ${MODULES.length} tools for developers and DevOps`, image: 'assets/og/og-features.png', desc: 'The complete DevDeck feature catalog: GitHub, deployments, servers, databases, Docker, Kubernetes, AWS, Azure, monitoring, incidents, AI, inbox, Slack, client work and more.', page: 'features.html' }) +
     nav('features.html') + `
 <main id="main">
 <div class="wrap"><div class="page-head"><div class="eyebrow">Features</div><h1>Everything DevDeck <span class="grad">can do.</span></h1><p>${MODULES.length} pages across ${CATS.length} areas. Each one replaces a tool, a dashboard or a login you used to open separately. Search, filter or just scroll.</p></div></div>
@@ -321,7 +318,7 @@ function features() {
 }
 
 function download() {
-  return head({ title: 'Download DevDeck for Windows', desc: 'Download the latest DevDeck for Windows 10 and 11. Free, no account, installs without admin rights. EXE installer and MSI package for IT.', page: 'download.html' }) +
+  return head({ title: 'Download DevDeck for Windows (free)', image: 'assets/og/og-download.png', desc: 'Download the latest DevDeck for Windows 10 and 11. Free, no account, installs without admin rights. EXE installer and MSI package for IT.', page: 'download.html' }) +
     nav('download.html') + `
 <main id="main"><div class="wrap mid">
   <div class="page-head center"><div class="eyebrow">Download</div><h1>DevDeck <span class="grad" data-version data-sk>1.0</span></h1><p>Released <span data-date>recently</span>. Free for Windows 10 and 11 (64-bit). No account, no admin rights.</p></div>
@@ -366,7 +363,7 @@ DevDeck-Setup-&lt;version&gt;.exe /S</code></pre><p style="margin-bottom:0">See 
 
 function changelog() {
   const sk = `<article class="rel"><div class="side"><div class="sk" style="height:26px;width:90px">&nbsp;</div><div class="sk" style="height:14px;width:120px">&nbsp;</div></div><div class="body"><div class="sk" style="height:14px;width:80%;margin:6px 0">&nbsp;</div><div class="sk" style="height:14px;width:65%;margin:12px 0">&nbsp;</div><div class="sk" style="height:14px;width:72%;margin:12px 0">&nbsp;</div></div></article>`
-  return head({ title: 'Changelog: what is new in DevDeck', desc: 'Every DevDeck release: new features, fixes and downloads.', page: 'changelog.html' }) +
+  return head({ title: 'DevDeck Changelog: release notes and downloads', image: 'assets/og/og-changelog.png', desc: 'Every DevDeck release: new features, fixes and downloads.', page: 'changelog.html' }) +
     nav('changelog.html') + `
 <main id="main"><div class="wrap mid">
   <div class="page-head"><div class="eyebrow">Changelog</div><h1>What's new in <span class="grad">DevDeck</span></h1><p>New features and fixes in every version. To update, download the latest installer and run it over your current version. Your data stays.</p></div>
@@ -384,7 +381,7 @@ function docs() {
     <div class="h">Manage</div><a href="#update">Update</a><a href="#uninstall">Uninstall</a><a href="#data">Your data &amp; backups</a><a href="#it">For IT teams</a>
     <div class="h">Use</div><a href="#projects">Projects &amp; terminal</a><a href="#api">API client &amp; Toolbox</a><a href="#github">GitHub</a><a href="#deployments">Deployments</a><a href="#ai-buttons">AI buttons</a><a href="#comms">Inbox, Slack &amp; Calendar</a><a href="#incidents">Incidents &amp; monitoring</a><a href="#cloud">Cloud &amp; networks</a><a href="#ai">AI tools</a><a href="#servers">Servers &amp; databases</a><a href="#k8s">Docker &amp; Kubernetes</a><a href="#runbooks">Runbooks</a><a href="#clients">Client work</a><a href="#desktop">Widgets, command bar &amp; CLI</a>
     <div class="h">Help</div><a href="#safety">Safety rules</a><a href="#troubleshooting">Troubleshooting</a><a href="#faq">FAQ</a>`
-  return head({ title: 'DevDeck documentation: install, set up and use every feature', desc: 'Install DevDeck, finish setup and learn GitHub, deployments, AI, servers, databases, Kubernetes, runbooks, monitoring and safety rules.', page: 'docs.html' }) +
+  return head({ title: 'DevDeck Docs: install, set up and use every feature', image: 'assets/og/og-docs.png', desc: 'Install DevDeck, finish setup and learn GitHub, deployments, AI, servers, databases, Kubernetes, runbooks, monitoring and safety rules.', page: 'docs.html' }) +
     nav('docs.html') + `
 <main id="main"><div class="wrap docs">
   <aside class="toc" id="d-toc" aria-label="Documentation">${toc}</aside>
@@ -397,7 +394,7 @@ ${merged}
 
 function privacy() {
   const body = fs.readFileSync(path.join(here, 'content/privacy-body.html'), 'utf8')
-  return head({ title: 'Privacy & license: DevDeck keeps your data on your PC', desc: 'DevDeck has no backend, no account and no telemetry. The complete list of what it connects to, and the license.', page: 'privacy.html' }) +
+  return head({ title: 'Privacy & License: DevDeck keeps your data on your PC', image: 'assets/og/og-privacy.png', desc: 'DevDeck has no backend, no account and no telemetry. The complete list of what it connects to, and the license.', page: 'privacy.html' }) +
     nav('privacy.html') + `
 <main id="main"><div class="wrap narrow">
   <div class="page-head"><div class="eyebrow">Privacy</div><h1>Your data <span class="grad">stays on your PC.</span></h1><p>DevDeck is a desktop app with no backend. We don't collect, store or see anything you put in it.</p></div>
@@ -423,5 +420,5 @@ for (const [file, html] of Object.entries(pages)) {
   fs.writeFileSync(path.join(root, file), html)
   console.log('wrote', file, (html.length / 1024).toFixed(1) + ' KB')
 }
-fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'features.html', 'download.html', 'changelog.html', 'docs.html', 'privacy.html'].map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`)
+fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'features.html', 'download.html', 'changelog.html', 'docs.html', 'privacy.html'].map((p) => `  <url><loc>${SITE}${p}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('\n')}\n</urlset>\n`)
 fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`)

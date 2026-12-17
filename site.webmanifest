@@ -1,0 +1,10 @@
+{
+  "name": "DevDeck",
+  "short_name": "DevDeck",
+  "description": "The desktop command center for developers and DevOps engineers.",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#09090a",
+  "theme_color": "#09090a",
+  "icons": [{ "src": "assets/icon.png", "sizes": "256x256", "type": "image/png", "purpose": "any" }]
+}
