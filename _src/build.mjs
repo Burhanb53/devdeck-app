@@ -10,7 +10,7 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, '..')
 const LUCIDE = process.env.LUCIDE_DIR || path.resolve(root, '../DevDeck/node_modules/lucide-react/dist/esm/icons')
 const REPO = 'Burhanb53/devdeck-app'
-const SITE = 'https://burhanb53.github.io/devdeck-app/'
+const SITE = 'https://devdeck.burhanb53.dev/'
 
 // ------------------------------------------------------------------ icons
 const iconCache = new Map()
@@ -406,11 +406,11 @@ ${body}
 }
 
 function notFound() {
-  return head({ title: 'Page not found · DevDeck', desc: 'This page does not exist.', page: '404.html' }).replace(/href="assets\//g, 'href="/devdeck-app/assets/').replace(/<link rel="canonical"[^>]*>\n/, '') +
+  return head({ title: 'Page not found · DevDeck', desc: 'This page does not exist.', page: '404.html' }).replace(/href="assets\//g, 'href="/assets/').replace(/<link rel="canonical"[^>]*>\n/, '') +
     `<main id="main" class="wrap" style="min-height:100vh;display:grid;place-items:center;text-align:center"><div>
   <div class="eyebrow">404</div><h1 style="font-size:clamp(36px,6vw,64px);font-weight:800;margin:6px 0 14px">This page <span class="grad">doesn't exist.</span></h1>
   <p class="muted" style="margin:0 0 28px">It may have moved. Try the home page or the download page.</p>
-  <div class="cta"><a class="btn primary" href="/devdeck-app/">Home</a><a class="btn" href="/devdeck-app/features.html">Features</a><a class="btn" href="/devdeck-app/download.html">Download</a></div></div></main>
+  <div class="cta"><a class="btn primary" href="/">Home</a><a class="btn" href="/features.html">Features</a><a class="btn" href="/download.html">Download</a></div></div></main>
 <script>document.documentElement.classList.add('js')</script></body></html>\n`
 }
 

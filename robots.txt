@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://burhanb53.github.io/devdeck-app/sitemap.xml
+Sitemap: https://devdeck.burhanb53.dev/sitemap.xml
