@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy &amp; license · DevDeck</title>
+<meta name="description" content="DevDeck keeps your data on your PC. Here is exactly what it connects to, and the license.">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="">DevDeck</a>
+    <div class="nav-links">
+      <a href="index.html#features">Features</a>
+      <a href="download.html">Download</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="docs.html">Docs</a>
+      <a href="docs.html#faq">FAQ</a>
+    </div>
+    <span class="spacer"></span>
+    <a class="btn primary sm hide-sm" href="download.html">Download</a>
+    <button class="menu-btn" aria-label="Menu">Menu</button>
+  </div>
+</nav>
+
+<div class="wrap narrow">
+  <div class="page-head">
+    <div class="eyebrow">Privacy</div>
+    <h1>Your data stays on your PC.</h1>
+    <p>DevDeck is a desktop app with no backend. We don't collect, store or see anything you put in it.</p>
+  </div>
+
+  <article class="prose" style="padding:24px 0 96px">
+    <h2>What DevDeck stores</h2>
+    <p>Your settings, projects, clients, tasks, time entries, server and database connections live as files in <code>%USERPROFILE%\.claude-hub</code> on your computer. Passwords, API keys and webhook URLs in those files are encrypted with Windows DPAPI, so only your Windows account on that PC can read them.</p>
+
+    <h2>What DevDeck does not do</h2>
+    <ul>
+      <li>No account, sign-up or login.</li>
+      <li>No analytics, telemetry, crash reporting or tracking of any kind.</li>
+      <li>No ads, and nothing is sold or shared.</li>
+    </ul>
+
+    <h2>What it connects to</h2>
+    <p>DevDeck only makes network calls when a feature you set up needs them:</p>
+    <ul>
+      <li>Your own servers (SSH/SFTP), databases, Kubernetes clusters and websites you add.</li>
+      <li>Domain registries (RDAP) for domains you add, to read expiry dates.</li>
+      <li>AI coding agents you installed (through their own CLI and login) and AI providers you add a key for, only when you send a message or press Test. A key is only sent to the host it was saved for.</li>
+      <li>GitHub through your own <code>gh</code> login, and AWS through your own <code>aws</code> CLI. DevDeck never sees those credentials.</li>
+      <li>Webhook URLs you add (Slack, Teams, Discord or your own). They receive the alert title and text only.</li>
+      <li>The server speed test runs on your server, against Cloudflare's speed test, only when you press it.</li>
+    </ul>
+
+    <h2>This website</h2>
+    <p>This site is static and hosted on GitHub Pages. It sets no cookies and has no analytics. To show the latest version, your browser asks GitHub's public API for the release list. GitHub's <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> covers that request and the downloads.</p>
+
+    <h2 id="license">License</h2>
+    <p>DevDeck is free to download and use for personal and commercial work. It's provided "as is", without warranty of any kind. You use it at your own risk, especially for actions on production servers and databases. You may not resell or redistribute modified copies. &copy; <span data-year>2026</span> DevDeck. All rights reserved.</p>
+
+    <h2>Contact</h2>
+    <p>Questions or problems: <a href="https://github.com/Burhanb53/devdeck-app/issues">open an issue on GitHub</a>.</p>
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="brand" href="index.html"><img src="assets/icon.png" alt="">DevDeck</a><p style="max-width:300px;margin-top:12px">One desktop app for projects, servers, databases, containers, AI agents and client work.</p></div>
+      <div><h4>Product</h4><a href="index.html#features">Features</a><a href="download.html">Download</a><a href="changelog.html">Changelog</a></div>
+      <div><h4>Help</h4><a href="docs.html">Documentation</a><a href="docs.html#uninstall">Uninstall</a><a href="docs.html#faq">FAQ</a><a href="https://github.com/Burhanb53/devdeck-app/issues">Report a problem</a></div>
+      <div><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="privacy.html#license">License</a></div>
+    </div>
+    <div class="base"><span>&copy; <span data-year>2026</span> DevDeck</span><span>Made for developers, freelancers and DevOps.</span></div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

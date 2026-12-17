@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs · DevDeck</title>
+<meta name="description" content="Install, update, uninstall and use DevDeck. Answers to common questions.">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="">DevDeck</a>
+    <div class="nav-links">
+      <a href="index.html#features">Features</a>
+      <a href="download.html">Download</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="docs.html">Docs</a>
+      <a href="docs.html#faq">FAQ</a>
+    </div>
+    <span class="spacer"></span>
+    <a class="btn primary sm hide-sm" href="download.html">Download</a>
+    <button class="menu-btn" aria-label="Menu">Menu</button>
+  </div>
+</nav>
+
+<div class="wrap docs">
+  <aside class="toc">
+    <div class="h">Get started</div>
+    <a href="#install">Install</a>
+    <a href="#first-run">First run</a>
+    <a href="#shortcuts">Shortcuts</a>
+    <div class="h">Manage</div>
+    <a href="#update">Update</a>
+    <a href="#uninstall">Uninstall</a>
+    <a href="#data">Your data &amp; backups</a>
+    <a href="#it">For IT teams</a>
+    <div class="h">Use</div>
+    <a href="#ai">AI tools</a>
+    <a href="#servers">Servers &amp; databases</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <a href="#faq">FAQ</a>
+  </aside>
+
+  <article class="prose">
+    <h2 id="install">Install</h2>
+    <ol>
+      <li>Download <strong>DevDeck-Setup-&lt;version&gt;.exe</strong> from the <a href="download.html">download page</a>.</li>
+      <li>Double-click it. If Windows shows <strong>"Windows protected your PC"</strong>, click <strong>More info</strong>, then <strong>Run anyway</strong>. This appears because the installer isn't code-signed yet.</li>
+      <li>Keep the suggested folder. DevDeck installs for your user only, in <code>%LOCALAPPDATA%\Programs\devdeck</code>, and doesn't need admin rights.</li>
+      <li>DevDeck opens when the installer finishes. It adds a Start menu entry and a desktop shortcut.</li>
+    </ol>
+
+    <h2 id="first-run">First run</h2>
+    <p>A short setup takes about two minutes:</p>
+    <ul>
+      <li><strong>You</strong>: your name and what you mostly do. There's no account and no password.</li>
+      <li><strong>Projects</strong>: the folder where your code lives. DevDeck finds the repositories inside it.</li>
+      <li><strong>Tools</strong>: which developer tools you already have. Click <strong>Install</strong> next to missing ones (uses winget).</li>
+      <li><strong>Preferences</strong>: accent colour, start with Windows and desktop notifications.</li>
+    </ul>
+    <p>Run it again at any time from <strong>Settings &gt; Run setup again</strong>.</p>
+
+    <h2 id="shortcuts">Shortcuts</h2>
+    <div class="card table-card"><table>
+      <tr><td style="width:40%"><kbd>Ctrl</kbd> <kbd>K</kbd></td><td>Search and run anything inside DevDeck</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd></td><td>Command bar from any app: open a project, stop a container, free a port, copy a password</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>D</kbd></td><td>Show or hide DevDeck</td></tr>
+    </table></div>
+    <p>Closing the window keeps DevDeck in the tray, so alerts and the command bar keep working. To exit, right-click the tray icon and choose <strong>Quit DevDeck</strong>.</p>
+
+    <h2 id="update">Update</h2>
+    <ol>
+      <li>Check the <a href="changelog.html">changelog</a> for the newest version. Your current version is shown next to the DevDeck logo in the app.</li>
+      <li>Quit DevDeck from the tray icon.</li>
+      <li>Download the new installer and run it. It replaces the old version in place.</li>
+    </ol>
+    <p>Your projects, servers, passwords and settings are kept. To go back, install an older version from the <a href="download.html">download page</a> the same way.</p>
+
+    <h2 id="uninstall">Uninstall</h2>
+    <ol>
+      <li>Quit DevDeck: right-click the tray icon, then <strong>Quit DevDeck</strong>.</li>
+      <li>Open <strong>Settings &gt; Apps &gt; Installed apps</strong> in Windows (or <strong>Control Panel &gt; Programs and Features</strong>).</li>
+      <li>Find <strong>DevDeck</strong>, click <strong>...</strong>, then <strong>Uninstall</strong>.</li>
+    </ol>
+    <div class="note"><b>Your data is kept on purpose</b>, so reinstalling brings everything back. To remove it all, delete the folder <code>%USERPROFILE%\.claude-hub</code> after uninstalling. Paste that path into File Explorer's address bar to find it. Database backups you made are in <code>%USERPROFILE%\DevBackups</code>.</div>
+    <p>If you turned on <strong>Start with Windows</strong>, switch it off in DevDeck's <strong>Settings</strong> before uninstalling.</p>
+
+    <h2 id="data">Your data &amp; backups</h2>
+    <ul>
+      <li>Everything is stored as plain JSON files in <code>%USERPROFILE%\.claude-hub</code>. Nothing is sent to us. There is no "us" server.</li>
+      <li>Passwords, API keys and webhook URLs are encrypted with <strong>Windows DPAPI</strong>. Only your Windows account on this PC can read them.</li>
+      <li>To back up, copy that folder somewhere safe.</li>
+      <li><strong>Moving to a new PC:</strong> copy the folder across. Everything comes back, but you'll need to re-enter saved passwords and keys, because DPAPI encryption is tied to the old PC. To share setups with a teammate, use <strong>Team sharing</strong> in the app. Its exports never contain secrets.</li>
+    </ul>
+
+    <h2 id="it">For IT teams</h2>
+    <p>Use the MSI for managed installs, or the .exe with <code>/S</code> for a silent per-user install:</p>
+    <pre class="cmd">msiexec /i DevDeck-&lt;version&gt;.msi /qn
+DevDeck-Setup-&lt;version&gt;.exe /S
+"%LOCALAPPDATA%\Programs\devdeck\Uninstall DevDeck.exe" /S</pre>
+    <p>DevDeck needs no admin rights and makes no calls home. See <a href="privacy.html">Privacy</a> for the full list of network calls.</p>
+
+    <h2 id="ai">AI tools</h2>
+    <p>DevDeck works with the AI tools you choose:</p>
+    <ul>
+      <li><strong>Coding agents on your PC</strong>: Claude Code, Codex CLI, Gemini CLI, Qwen Code, GitHub Copilot CLI, opencode and Aider. Install them from <strong>AI hub &gt; Coding agents</strong>, then sign in once in a terminal. The <strong>AI workspace</strong> can chat with them inside a project, review your changes and resume their sessions.</li>
+      <li><strong>API providers</strong>: OpenAI, Anthropic, Google Gemini, OpenRouter, Groq, Mistral, DeepSeek, xAI, Together, or local models through Ollama and LM Studio. Add a key in <strong>AI hub &gt; Providers</strong>. Keys are encrypted and only sent to the provider they belong to.</li>
+    </ul>
+
+    <h2 id="servers">Servers &amp; databases</h2>
+    <ul>
+      <li><strong>Servers</strong>: add any Linux VPS or cPanel host with SSH (password or key). DevDeck keeps one connection open while you work and shows live CPU, memory and disk. <strong>Run command</strong> uses a login shell, so tools like <code>docker</code>, <code>php</code> and <code>node</code> are found just as in your own SSH session.</li>
+      <li><strong>Databases</strong>: imported connections start read-only. Connections marked production ask you to type a confirmation before any write. Restores always take a safety backup first.</li>
+    </ul>
+
+    <h2 id="troubleshooting">Troubleshooting</h2>
+    <h3>The window doesn't open</h3>
+    <p>DevDeck may already be running in the tray. Click the icon near the clock (open the <strong>^</strong> overflow if you don't see it) or press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>D</kbd>.</p>
+    <h3>A page says a tool is missing</h3>
+    <p>That page needs a command-line tool (for example <code>docker</code>, <code>kubectl</code>, <code>aws</code> or <code>gh</code>). Use the <strong>Install</strong> button on the page or in <strong>Dev tools</strong>, then press Refresh.</p>
+    <h3>"command not found" when running a command on a server</h3>
+    <p>The program isn't installed on that server, or it's only on the PATH for interactive logins. Run <code>command -v docker</code> in the Run box to check. Since version 1.0.1, DevDeck runs commands in a login shell, like a normal SSH session.</p>
+    <h3>An AI agent gives no answer</h3>
+    <p>Open the agent once in a terminal (AI workspace &gt; Open in terminal) and sign in. Headless use only works after that first login.</p>
+    <h3>Something else</h3>
+    <p>Open <strong>Docs &amp; help</strong> in the app (the ? button at the top of every page), or <a href="https://github.com/Burhanb53/devdeck-app/issues">report a problem</a>.</p>
+
+    <h2 id="faq">FAQ</h2>
+    <details><summary>Is DevDeck free?</summary><div class="a"><p>Yes. Download it and use it, for personal or client work.</p></div></details>
+    <details><summary>Do I need an account?</summary><div class="a"><p>No. There's no sign-up and no login. The name you enter during setup is only used to greet you.</p></div></details>
+    <details><summary>Does it send my code or passwords anywhere?</summary><div class="a"><p>No. DevDeck only connects to the things you add: your servers, databases, websites, cloud CLIs and the AI providers you choose. Secrets are encrypted with Windows DPAPI.</p></div></details>
+    <details><summary>Why does Windows warn me when I install it?</summary><div class="a"><p>The installer isn't code-signed yet, so SmartScreen doesn't recognise it. Click More info, then Run anyway. Signing is planned.</p></div></details>
+    <details><summary>Is there a Mac or Linux version?</summary><div class="a"><p>Not yet. DevDeck is Windows-only for now.</p></div></details>
+    <details><summary>Which AI tools does it support?</summary><div class="a"><p>Claude Code, Codex CLI, Gemini CLI, Qwen Code, GitHub Copilot CLI, opencode and Aider as coding agents. Any OpenAI-compatible or Anthropic API as providers, including local Ollama and LM Studio models.</p></div></details>
+    <details><summary>How do I get updates?</summary><div class="a"><p>Download the newest installer from the <a class="link" href="download.html">download page</a> and run it over your current version. Your data stays.</p></div></details>
+    <details><summary>Can my team use it?</summary><div class="a"><p>Yes. Each person installs it on their own PC. Use <strong>Team sharing</strong> to hand over servers, projects and runbooks without secrets. IT teams can roll out the MSI.</p></div></details>
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="brand" href="index.html"><img src="assets/icon.png" alt="">DevDeck</a><p style="max-width:300px;margin-top:12px">One desktop app for projects, servers, databases, containers, AI agents and client work.</p></div>
+      <div><h4>Product</h4><a href="index.html#features">Features</a><a href="download.html">Download</a><a href="changelog.html">Changelog</a></div>
+      <div><h4>Help</h4><a href="docs.html">Documentation</a><a href="docs.html#uninstall">Uninstall</a><a href="docs.html#faq">FAQ</a><a href="https://github.com/Burhanb53/devdeck-app/issues">Report a problem</a></div>
+      <div><h4>Legal</h4><a href="privacy.html">Privacy</a><a href="privacy.html#license">License</a></div>
+    </div>
+    <div class="base"><span>&copy; <span data-year>2026</span> DevDeck</span><span>Made for developers, freelancers and DevOps.</span></div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
