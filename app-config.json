@@ -1,0 +1,23 @@
+{
+  "author": {
+    "name": "Burhanuddin Bohra",
+    "role": "Software Engineer, Full Stack and DevOps",
+    "location": "Dubai, UAE",
+    "email": "burhanb53.work@gmail.com",
+    "website": "https://devdeck.burhanb53.dev",
+    "linkedin": "https://www.linkedin.com/in/burhanb53",
+    "github": "https://github.com/Burhanb53",
+    "linktree": "https://linktr.ee/burhanb53"
+  },
+  "product": {
+    "site": "https://devdeck.burhanb53.dev",
+    "changelog": "https://devdeck.burhanb53.dev/changelog",
+    "issues": "https://github.com/Burhanb53/devdeck-app/issues/new",
+    "docs": "https://devdeck.burhanb53.dev"
+  },
+  "feedback": {
+    "email": "burhanb53.work@gmail.com",
+    "endpoint": "https://devdeck.burhanb53.dev/api/feedback"
+  },
+  "announcements": []
+}
