@@ -135,7 +135,7 @@ function footer() {
 `
 }
 
-const announce = `<div class="announce"><div class="wrap"><span class="dot"></span><span>DevDeck <b data-version>1.0</b> is out: release control, DNS, server health, VPN devices, costs and an activity log.</span><a href="changelog.html">See what's new &rarr;</a></div></div>`
+const announce = `<div class="announce"><div class="wrap"><span class="dot"></span><span>DevDeck <b data-version>1.0</b> is out: Google Cloud, release control, DNS, server health, VPN devices, costs and an activity log.</span><a href="changelog.html">See what's new &rarr;</a></div></div>`
 
 const dlBtn = (cls = 'primary lg', label = 'Download for Windows') => `<a class="btn ${cls}" data-exe href="https://github.com/${REPO}/releases/latest">${ic('download')} ${label}</a>`
 
