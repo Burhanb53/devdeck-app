@@ -135,7 +135,7 @@ function footer() {
 `
 }
 
-const announce = `<div class="announce"><div class="wrap"><span class="dot"></span><span>DevDeck <b data-version>1.0</b> is out: GitHub, Deployments, Kubernetes, AWS, Azure and AI on every page.</span><a href="changelog.html">See what's new &rarr;</a></div></div>`
+const announce = `<div class="announce"><div class="wrap"><span class="dot"></span><span>DevDeck <b data-version>1.0</b> is out: release control, DNS, server health, VPN devices, costs and an activity log.</span><a href="changelog.html">See what's new &rarr;</a></div></div>`
 
 const dlBtn = (cls = 'primary lg', label = 'Download for Windows') => `<a class="btn ${cls}" data-exe href="https://github.com/${REPO}/releases/latest">${ic('download')} ${label}</a>`
 
@@ -155,7 +155,7 @@ function features() {
     return `<section class="f-cat" id="cat-${c.id}" data-cat="${c.id}">
       <header><div class="fic">${ic(c.icon)}</div><div><h2>${c.name}</h2><p>${esc(c.blurb)}</p></div><span class="count"><span data-n>${mods.length}</span> <span data-u>pages</span></span></header>
       <div class="mgrid">${mods.map((m) => `<article class="card fm" id="m-${m.id}" data-cat="${c.id}" data-search="${esc((m.name + ' ' + m.short + ' ' + m.long + ' ' + m.bullets.join(' ') + ' ' + (m.tags || []).join(' ')).toLowerCase())}">
-        <div class="fm-head"><div class="fic">${ic(m.icon)}</div><div><h3>${esc(m.name)}</h3>${m.tags ? `<div class="tags">${m.tags.map((t) => `<span class="badge ${t === 'New' ? 'green' : 'brand'}">${t === 'AI' ? 'AI built in' : t === 'New' ? 'New in 1.0' : t}</span>`).join('')}</div>` : ''}</div></div>
+        <div class="fm-head"><div class="fic">${ic(m.icon)}</div><div><h3>${esc(m.name)}</h3>${m.tags ? `<div class="tags">${m.tags.map((t) => `<span class="badge ${t === 'New' ? 'green' : 'brand'}">${t === 'AI' ? 'AI built in' : t === 'New' ? 'New' : t}</span>`).join('')}</div>` : ''}</div></div>
         <p>${esc(m.long)}</p><ul>${m.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></article>`).join('')}</div>
     </section>`
   }).join('')
