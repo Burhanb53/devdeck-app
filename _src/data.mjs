@@ -95,7 +95,7 @@ export const MODULES = [
   { id: 'gcp', cat: 'ship', icon: 'cloud', name: 'Google Cloud',
     short: 'Compute Engine, Cloud Run, GKE, Cloud SQL, storage, firewall, IAM and billing.',
     long: 'Your Google Cloud projects through your own gcloud login.',
-    bullets: ['Start, stop and restart VMs, with production names typed', 'Cloud Run, Functions, GKE, Cloud SQL, storage, firewall, IAM, secrets, alerts and APIs', 'Costs from your BigQuery billing export'], tags: ['New'] },
+    bullets: ['Start, stop and restart VMs, with production names typed', 'Cloud Run, Functions, GKE, Cloud SQL, storage, firewall, IAM, secrets, alerts and APIs', 'Costs from your BigQuery billing export', 'Vertex AI, Pub/Sub and load balancers', 'Create or delete VMs, buckets, topics and subscriptions; a delete needs the name typed'], tags: ['New'] },
   { id: 'fleet', cat: 'ship', icon: 'heart-pulse', name: 'Cloud health',
     short: 'One grid for every AWS profile, Azure subscription and cluster.',
     long: 'Read-only checks run three at a time and cards fill in as answers arrive.',
