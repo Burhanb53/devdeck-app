@@ -52,7 +52,7 @@ function head({ title, desc, page, image = 'assets/og/og-home.png', extra = '' }
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${SITE}${page === 'index.html' ? '' : page}">
+<link rel="canonical" href="${SITE}${page === 'index.html' ? '' : page.replace('.html', '')}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DevDeck">
 <meta property="og:locale" content="en_US">
@@ -62,7 +62,7 @@ function head({ title, desc, page, image = 'assets/og/og-home.png', extra = '' }
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}${image}">
-<meta property="og:url" content="${SITE}${page === 'index.html' ? '' : page}">
+<meta property="og:url" content="${SITE}${page === 'index.html' ? '' : page.replace('.html', '')}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
@@ -281,5 +281,5 @@ for (const [file, html] of Object.entries(pages)) {
   fs.writeFileSync(path.join(root, file), html)
   console.log('wrote', file, (html.length / 1024).toFixed(1) + ' KB')
 }
-fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'features.html', 'download.html', 'changelog.html', 'docs.html', 'privacy.html'].map((p) => `  <url><loc>${SITE}${p}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('\n')}\n</urlset>\n`)
+fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'features.html', 'download.html', 'changelog.html', 'docs.html', 'privacy.html'].map((p) => p.replace('.html', '')).map((p) => `  <url><loc>${SITE}${p}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('\n')}\n</urlset>\n`)
 fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`)
