@@ -19,15 +19,5 @@
     "email": "burhanb53.work@gmail.com",
     "endpoint": "https://devdeck.burhanb53.dev/api/feedback"
   },
-  "announcements": [
-    {
-      "id": "test-notify-2",
-      "title": "DevDeck test message 2",
-      "text": "This is a test of important messages. Nothing to do: press Got it.",
-      "level": "info",
-      "important": true,
-      "minVersion": "1.1.0",
-      "until": "2026-12-21"
-    }
-  ]
+  "announcements": []
 }
