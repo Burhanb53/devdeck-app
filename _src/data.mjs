@@ -187,7 +187,7 @@ export const MODULES = [
   { id: 'ai', cat: 'ai', icon: 'bot', name: 'AI workspace',
     short: 'Run any coding agent in a project, review changes, resume sessions.',
     long: 'Chat with Claude Code, Codex, Gemini, Qwen or any AI hub provider with your project as context.',
-    bullets: ['Resume Claude Code and Codex sessions per project', 'Review uncommitted changes with the engine you choose', 'Stand-up written from yesterday\'s commits', 'Notification when an agent answers while DevDeck is in the background'], tags: ['AI'] },
+    bullets: ['A message box that grows as you type, with your uncommitted changes one click away', 'Resume Claude Code and Codex sessions per project', 'Review uncommitted changes with the engine you choose', 'Stand-up written from yesterday\'s commits', 'Notification when an agent answers while DevDeck is in the background'], tags: ['AI'] },
   { id: 'accounts', cat: 'ai', icon: 'gauge', name: 'Claude & Codex accounts',
     short: 'Several subscriptions, usage and reset times, automatic handoff.',
     long: 'Switch logins without signing out, and know when each limit resets.',
@@ -247,9 +247,9 @@ export const MODULES = [
 
   // ---------------------------------------------------------------- DESKTOP
   { id: 'home', cat: 'desk', icon: 'layout-dashboard', name: 'Overview',
-    short: 'A home screen that says what needs your attention.',
-    long: 'Start the day with the few things that matter and ignore the rest.',
-    bullets: ['Needs-attention list: failing checks, port conflicts, overdue tasks, unread mail, Docker down, repos with uncommitted work', 'KPI tiles with sparklines, hours this week, recent projects and activity', 'Quick actions and a greeting from your setup name'] },
+    short: 'A home screen made of widgets that you arrange your way.',
+    long: 'Start the day with what needs you, then add, remove, move and resize widgets until it shows what you care about.',
+    bullets: ['More than 30 widgets: AI accounts and tools, code, servers, uptime, calendar, timer, quick notes, deployments, costs and more', 'Drag to arrange; the others make room. Narrow, wide or full width', 'Needs-attention list: failing checks, port conflicts, overdue tasks, Docker down, repos with uncommitted work', 'Quick actions and a greeting from your setup name'], tags: ['New'] },
   { id: 'palette', cat: 'desk', icon: 'command', name: 'Command bar & search',
     short: 'Ctrl+K inside the app, Ctrl+Alt+Space from any Windows app.',
     long: 'One search over everything DevDeck knows, with the actions on the selected row.',

@@ -16,7 +16,7 @@ export function home(c) {
     <div class="meter"><i style="--w:${w}%"></i></div><p class="lane-end">${endLine}</p></div>`
 
   const tour = [
-    ['Overview', 'overview.png', '<b>Start the day with what needs you.</b> Failing checks, port conflicts, overdue tasks and your week at a glance.'],
+    ['Overview', 'overview.png', '<b>Your dashboard, your way.</b> Needs-attention, AI limits, code, servers and time as widgets you arrange.'],
     ['GitHub', 'github.png', '<b>Your GitHub inbox.</b> Reviews waiting on you, your open pull requests, assigned issues and notifications.'],
     ['Review a PR', 'github-pr.png', '<b>Read, discuss, decide.</b> Conversation, checks and reviewers, then approve, request changes or merge.'],
     ['Code diff', 'github-diff.png', '<b>A real diff with line comments.</b> Click a line number to comment right where the code is.'],
