@@ -21,8 +21,8 @@
   },
   "announcements": [
     {
-      "id": "test-notify-1",
-      "title": "DevDeck test message",
+      "id": "test-notify-2",
+      "title": "DevDeck test message 2",
       "text": "This is a test of important messages. Nothing to do: press Got it.",
       "level": "info",
       "important": true,
