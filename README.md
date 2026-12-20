@@ -14,5 +14,6 @@ This repository hosts the website and the installers. Report problems in
 The pages are generated from `_src/data.mjs` (feature catalog, FAQ, integrations) and `_src/build.mjs` (templates).
 Edit those, then run `node _src/build.mjs` to rewrite the HTML files. Docs and privacy text live in `_src/content/`.
 Icons come from `lucide-react` in the DevDeck app folder (set `LUCIDE_DIR` to override). Styles: `assets/app.css`;
-behaviour: `assets/fx.js` and `assets/motion.js` (animations: `assets/motion.css`, visuals: `_src/visuals.mjs`); release data from the GitHub API: `assets/site.js`.
+behaviour: `assets/fx.js` and `assets/motion.js` (animations: `assets/motion.css`, visuals: `_src/visuals.mjs`); film scenes and video player: `_src/cinema.mjs`,
+`assets/cinema.css`, `assets/cinema.js`; videos, posters and captions: `assets/film/` (captions from `python _src/captions.py`); release data from the GitHub API: `assets/site.js`.
 Social preview images (1200x630) are rendered from `_src/og.html` with `node _src/og.mjs` (needs Chrome).

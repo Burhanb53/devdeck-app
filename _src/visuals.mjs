@@ -8,13 +8,13 @@ export function hero({ ic, dlBtn, tick, REPO }) {
   <a class="pill rise" style="--d:.05s" href="changelog.html"><span class="tag">v<span data-version>1.0.0</span></span><span>GitHub, Deployments and AI on every page</span>${ic('arrow-right')}</a>
   <h1 aria-label="Run your entire dev day from one window.">${words('Run your entire dev day')}<br>${words('from', 5)} <span class="w acc"><i style="--i:6">one</i></span> <span class="w acc"><i style="--i:7">window.</i></span></h1>
   <p class="lead rise" style="--d:.7s">Pull requests, deployments, servers, databases and AI agents in one fast Windows app. Free, and your data never leaves your PC.</p>
-  <div class="cta rise" style="--d:.85s">${dlBtn()}<a class="btn lg" href="#story">${ic('play')} See how it works</a></div>
+  <div class="cta rise" style="--d:.85s">${dlBtn()}<button type="button" class="btn lg" data-film="en">${ic('play')} Watch the film</button></div>
   <div class="meta rise" style="--d:1s"><span>${tick} Free, no account</span><span>${tick} No admin rights</span><span>${tick} Nothing leaves your PC</span></div>
   <div class="deck-wrap rise" style="--d:1.1s">
     <div class="deck beam">
       <div class="bar"><i></i><i></i><i></i><span>DevDeck</span></div>
       <div class="deck-body">
-        <img src="assets/shots/overview.png" alt="DevDeck overview dashboard" width="1774" height="1030">
+        <img src="assets/screens/home.webp" alt="DevDeck overview dashboard" width="1704" height="989">
         <div class="deck-dim"></div>
         <div class="cmdk" id="cmdk" aria-label="Command bar demo">
           <div class="cmdk-in">${ic('search')}<span class="typed" id="cmdk-typed"></span><span class="caret"></span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Space</kbd></div>

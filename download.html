@@ -30,6 +30,8 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="assets/app.css">
 <link rel="stylesheet" href="assets/motion.css">
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/cinema.css">
 <script>try{var t=localStorage.getItem('dd-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('js')</script>
 
 </head>
@@ -96,7 +98,7 @@ DevDeck-Setup-&lt;version&gt;.exe /S</code></pre><p style="margin-bottom:0">See 
   <p class="muted" style="margin-bottom:14px">To go back, install an older version over the current one. Your data stays.</p>
   <div class="card table-card" style="margin-bottom:96px"><table><thead><tr><th>Version</th><th>Released</th><th>Files</th><th></th></tr></thead><tbody data-older><tr><td colspan="4"><div class="sk" style="height:14px;width:60%">&nbsp;</div></td></tr></tbody></table></div>
 </div></main>
-<footer>
+<dialog class="fd" id="film-dialog" aria-label="DevDeck film"><div class="fd-bar"><div class="fd-seg"><button type="button" data-lang="en">English</button><button type="button" data-lang="hi" lang="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</button></div><button type="button" class="icon-btn fd-x" aria-label="Close the film"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><video controls playsinline preload="none"></video></dialog><footer>
   <div class="wrap">
     <div class="cols">
       <div><a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="28" height="28">DevDeck</a><p>The desktop command center for developers and DevOps engineers. 61+ tools in one fast window. Local only, no account.</p></div>
@@ -111,5 +113,6 @@ DevDeck-Setup-&lt;version&gt;.exe /S</code></pre><p style="margin-bottom:0">See 
 <script src="assets/site.js"></script>
 <script src="assets/fx.js"></script>
 <script src="assets/motion.js"></script>
+<script src="assets/cinema.js"></script>
 </body>
 </html>

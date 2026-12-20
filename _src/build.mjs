@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { CATS, MODULES, SAFETY, INTEGRATIONS, FAQ, PERSONAS } from './data.mjs'
+import { filmDialog } from './cinema.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, '..')
@@ -77,6 +78,8 @@ function head({ title, desc, page, image = 'assets/og/og-home.png', extra = '' }
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="assets/app.css">
 <link rel="stylesheet" href="assets/motion.css">
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/cinema.css">
 ${THEME_INIT}
 ${extra}
 </head>
@@ -115,7 +118,7 @@ function nav(active) {
 
 function footer() {
   const col = (h, items) => `<div><h4>${h}</h4>${items.map(([l, u]) => `<a href="${u}">${l}</a>`).join('')}</div>`
-  return `<footer>
+  return `${filmDialog({ ic })}<footer>
   <div class="wrap">
     <div class="cols">
       <div><a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="28" height="28">DevDeck</a><p>The desktop command center for developers and DevOps engineers. ${MODULES.length}+ tools in one fast window. Local only, no account.</p></div>
@@ -130,6 +133,7 @@ function footer() {
 <script src="assets/site.js"></script>
 <script src="assets/fx.js"></script>
 <script src="assets/motion.js"></script>
+<script src="assets/cinema.js"></script>
 </body>
 </html>
 `
