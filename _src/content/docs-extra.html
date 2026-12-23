@@ -19,12 +19,31 @@
     <h2 id="runbooks">Runbooks</h2>
     <p>A runbook is a saved list of steps: a local command, an SSH command, kubectl, an HTTP call, a confirmation, a wait or a note. Use variables, watch live output, retry from the failed step and read the run history. Runbooks can be shared with teammates through <strong>Team sharing</strong>, which never includes secrets.</p>
 
+    <h2 id="graphs">Graphs &amp; history</h2>
+    <p>While DevDeck runs in the tray it writes measurements down on your PC, so graphs continue where they stopped. Time when the PC was off stays empty.</p>
+    <ul>
+      <li>Choose a period from hours to a year, drag over a graph to look closer, and use its menu to compare with the period before or export a PNG or CSV.</li>
+      <li><strong>Servers and databases</strong> are recorded when their monitoring is on. <strong>Kubernetes</strong> has a switch per cluster. Machines at Hetzner, DigitalOcean, AWS, Azure and Google Cloud show the provider's own measurements: click one to open its graphs.</li>
+      <li><strong>Warnings</strong>: a disk that will be full in days, connections running out, a database that grows fast.</li>
+      <li><strong>Uptime</strong> says which site was down, how long and why. Yellow means several sites failed at the same moment: probably your own internet.</li>
+      <li>In <strong>Settings</strong> you can switch each kind off, see its size or delete it.</li>
+    </ul>
+
+    <h2 id="myday">My day</h2>
+    <ol>
+      <li>Open <strong>My day</strong> and choose a date. Commits, finished tasks, meetings and notes are already there. Switch on <strong>Record software</strong> to add programs and files.</li>
+      <li>Check each part: what it was, for which client and project. DevDeck suggests both, and a rule remembers your choice.</li>
+      <li>Split or join parts, mark a break or private time, and use <strong>Add time</strong> for work away from the PC.</li>
+      <li>Press <strong>Report</strong>. Everything you checked is also ready to invoice.</li>
+    </ol>
+
     <h2 id="clients">Client work &amp; invoices</h2>
     <ul>
       <li><strong>Clients &amp; tasks</strong>: a Kanban board per client with priority and due dates. Press play on a card to start the timer.</li>
       <li><strong>Time tracking</strong>: starting a timer stops the running one. Import from Toggl Track, Clockify or WakaTime, or export a CSV timesheet.</li>
-      <li><strong>Reports</strong>: stand-up, weekly and client reports from commits, time and tasks, as Markdown or CSV. <strong>Unassigned work</strong> suggests a client for hours that have none.</li>
-      <li><strong>Invoices</strong> (a tab of Reports): fill in <strong>Invoice details</strong> once, set an hourly rate, then turn a client's unbilled hours into a numbered invoice. Mark it sent, paid or void and export it as PDF. Hours on an invoice are never offered again.</li>
+      <li><strong>Reports</strong>: standup, day, week, month, one client or a timesheet. Edit the text, then copy it or save it as PDF, Markdown or CSV. Program names and window titles are never added. <strong>Unassigned work</strong> suggests a client for hours that have none.</li>
+      <li><strong>Jobs</strong> (a tab of Reports): work by the hour, for a fixed price at once or in parts, for a monthly fee, or not billed. Each job shows what is invoiced, what is left and what you earned per hour.</li>
+      <li><strong>Invoices</strong> (a tab of Reports): fill in <strong>Invoice details</strong> once, set an hourly rate, then turn a client's unbilled hours into a numbered invoice. Mark it sent, paid or void and export it as PDF. <strong>New invoice</strong> can also mix hours, fixed prices, monthly fees, extra costs and a discount. Hours on an invoice are locked and never offered again.</li>
       <li><strong>Vault</strong>: client logins encrypted with Windows DPAPI. Copy clears the clipboard after 30 seconds. Logins from 1Password and Bitwarden can be searched and copied through their own command line tools.</li>
       <li><strong>Domains &amp; SSL</strong>: warnings 14 days before a certificate and 30 days before a registration expires.</li>
     </ul>

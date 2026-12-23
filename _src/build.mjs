@@ -143,7 +143,7 @@ function footer() {
 `
 }
 
-const announce = `<div class="announce"><div class="wrap"><span class="dot"></span><span>DevDeck <b data-version>1.0</b> is out: 126 more services, an agent for your server, deploys over SSH, Server Doctor and invoices.</span><a href="changelog.html">See what's new &rarr;</a></div></div>`
+const announce = `<div class="announce"><div class="wrap"><span class="dot"></span><span>DevDeck <b data-version>1.0</b> is out: your whole day on one screen, client reports, fixed-price jobs, graphs with history and backups on your own server.</span><a href="changelog.html">See what's new &rarr;</a></div></div>`
 
 const dlBtn = (cls = 'primary lg', label = 'Download for Windows') => `<a class="btn ${cls}" data-exe href="https://github.com/${REPO}/releases/latest">${ic('download')} ${label}</a>`
 
@@ -274,9 +274,9 @@ function docs() {
   const extra = fs.readFileSync(path.join(here, 'content/docs-extra.html'), 'utf8')
   const [exA, exB] = extra.split('<!--SPLIT-->')
   const merged = body.replace('<h2 id="github">', exA + '\n    <h2 id="github">').replace('<h2 id="safety">', exB + '\n    <h2 id="safety">')
-  const toc = `<div class="h">Get started</div><a href="#install">Install</a><a href="#first-run">First run</a><a href="#whats-new">New in 1.2</a><a href="#shortcuts">Shortcuts</a>
+  const toc = `<div class="h">Get started</div><a href="#install">Install</a><a href="#first-run">First run</a><a href="#whats-new">New in 1.3</a><a href="#shortcuts">Shortcuts</a>
     <div class="h">Manage</div><a href="#update">Update</a><a href="#uninstall">Uninstall</a><a href="#data">Your data &amp; backups</a><a href="#it">For IT teams</a>
-    <div class="h">Use</div><a href="#projects">Projects &amp; terminal</a><a href="#api">API client &amp; Toolbox</a><a href="#github">GitHub &amp; GitLab</a><a href="#checks">Dependencies &amp; readiness</a><a href="#deployments">Deployments</a><a href="#ship">Deploy to server</a><a href="#integrations">Integrations</a><a href="#ai-buttons">AI buttons</a><a href="#ask">Ask DevDeck</a><a href="#comms">Mail, chat &amp; calendar</a><a href="#incidents">Incidents &amp; monitoring</a><a href="#agent">DevDeck Agent</a><a href="#doctor">Server Doctor</a><a href="#cloud">Cloud &amp; networks</a><a href="#ai">AI tools</a><a href="#servers">Servers &amp; databases</a><a href="#k8s">Docker &amp; Kubernetes</a><a href="#runbooks">Runbooks</a><a href="#clients">Client work &amp; invoices</a><a href="#notes">Notes &amp; docs</a><a href="#desktop">Widgets, command bar &amp; CLI</a>
+    <div class="h">Use</div><a href="#projects">Projects &amp; terminal</a><a href="#api">API client &amp; Toolbox</a><a href="#github">GitHub &amp; GitLab</a><a href="#checks">Dependencies &amp; readiness</a><a href="#deployments">Deployments</a><a href="#ship">Deploy to server</a><a href="#integrations">Integrations</a><a href="#ai-buttons">AI buttons</a><a href="#ask">Ask DevDeck</a><a href="#comms">Mail, chat &amp; calendar</a><a href="#incidents">Incidents &amp; monitoring</a><a href="#agent">DevDeck Agent</a><a href="#doctor">Server Doctor</a><a href="#cloud">Cloud &amp; networks</a><a href="#ai">AI tools</a><a href="#servers">Servers &amp; databases</a><a href="#k8s">Docker &amp; Kubernetes</a><a href="#runbooks">Runbooks</a><a href="#graphs">Graphs &amp; history</a><a href="#clients">Client work &amp; invoices</a><a href="#notes">Notes &amp; docs</a><a href="#desktop">Widgets, command bar &amp; CLI</a>
     <div class="h">Help</div><a href="#safety">Safety rules</a><a href="#troubleshooting">Troubleshooting</a><a href="#faq">FAQ</a>`
   return head({ title: 'DevDeck Docs: install, set up and use every feature', image: 'assets/og/og-docs.png', desc: 'Install DevDeck, finish setup and learn integrations, the agent, deploys, GitHub, AI, servers, databases, Kubernetes, invoices, monitoring and safety rules.', page: 'docs.html' }) +
     nav('docs.html') + `

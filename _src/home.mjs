@@ -4,12 +4,12 @@ import { hero as heroHtml, story as storyHtml } from './visuals.mjs'
 import { chaos, film, scenes, wall, vows, finale } from './cinema.mjs'
 
 const NEW = [
-  { t: 'Deploy to your own server', p: 'Backup first, then the new code, your commands and a check of the site. If the check fails, it can roll back by itself.', img: 'ship', to: 'features.html#m-ship' },
-  { t: 'An agent that never sleeps', p: 'Install it on your own Linux server. It checks, alerts and backs up databases while your PC is off, and shows 30 days of history on one dashboard.', img: 'agent', to: 'features.html#m-agent' },
-  { t: 'Server Doctor', p: 'The site is down? It looks over SSH and tells you what broke, why, and what to do next.', img: 'doctor', to: 'features.html#m-doctor' },
-  { t: 'A real calendar', p: 'Google and Outlook side by side. Create, move and answer meetings in day, week, month or year view.', img: 'calendar', to: 'features.html#m-calendar' },
-  { t: 'Hours into invoices', p: 'Unbilled time becomes a numbered invoice and a PDF. The same hour is never billed twice.', img: 'invoices', to: 'features.html#m-reports' },
-  { t: 'Ready for production?', p: 'One check of your project and its site against the go-live list, with a fix for each missing item.', img: 'readiness', to: 'features.html#m-readiness' }
+  { t: 'Your whole day on one screen', p: 'Commits, tasks, calls, programs and files in time order. Say who each part was for, and the day is ready to report and bill.', img: 'myday', to: 'features.html#m-myday' },
+  { t: 'Reports a client can read', p: 'Pick a client and a period. Edit the text, then send it as a PDF. Standups, weeks and timesheets work the same way.', img: 'report', to: 'features.html#m-reports' },
+  { t: 'Hours, fixed price or monthly', p: 'Every job shows its price, the time you put in, what is still to invoice and what you really earned per hour.', img: 'jobs', to: 'features.html#m-reports' },
+  { t: 'Graphs that remember', p: 'Servers, databases, sites, containers and your PC, up to a year back. It even says in how many weeks a disk will be full.', img: 'graphs', to: 'features.html#m-servers' },
+  { t: 'Backups while you sleep', p: 'The agent backs up databases and folders on your servers, and DevDeck brings copies home. A backup that shrinks raises an alert.', img: 'backups', to: 'features.html#m-agent' },
+  { t: 'What failed, and why', p: 'Green, yellow or red for every check, with the name, the reason and the time of each failure.', img: 'agent', to: 'features.html#m-agent' }
 ]
 
 export function home(c) {
@@ -41,7 +41,7 @@ ${film({ ic })}
 ${scenes({ ic })}
 
 <section id="new" class="divider"><div class="wrap">
-  <div class="section-head center fade"><div class="eyebrow">New in 1.2</div><h2>The biggest update <span class="grad">so far.</span></h2><p>Your own servers, your clients' services and your invoices are now part of the same window.</p></div>
+  <div class="section-head center fade"><div class="eyebrow">New in 1.3</div><h2>See what happened. <span class="grad">Get paid for it.</span></h2><p>A full record of your work day, and graphs with a memory for everything you run.</p></div>
   <div class="newg">${NEW.map((n) => `<a class="card new-c fade" href="${n.to}"><div class="new-t"><h3>${n.t}</h3><p>${n.p}</p></div><img src="assets/screens/${n.img}.webp" alt="DevDeck screen: ${n.t}" width="1400" height="880" loading="lazy"></a>`).join('')}</div>
 </div></section>
 

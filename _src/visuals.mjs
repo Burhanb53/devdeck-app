@@ -5,7 +5,7 @@ const words = (t, start = 0) => t.split(' ').map((w, i) => `<span class="w"><i s
 
 export function hero({ ic, dlBtn, tick, REPO }) {
   return `<section class="hero"><div class="wrap">
-  <a class="pill rise" style="--d:.05s" href="changelog.html"><span class="tag">v<span data-version>1.0.0</span></span><span>126 more services, an agent and deploys to your server</span>${ic('arrow-right')}</a>
+  <a class="pill rise" style="--d:.05s" href="changelog.html"><span class="tag">v<span data-version>1.0.0</span></span><span>Your whole day, client reports and graphs with history</span>${ic('arrow-right')}</a>
   <h1 aria-label="Run your entire dev day from one window.">${words('Run your entire dev day')}<br>${words('from', 5)} <span class="w acc"><i style="--i:6">one</i></span> <span class="w acc"><i style="--i:7">window.</i></span></h1>
   <p class="lead rise" style="--d:.7s">Pull requests, deployments, servers, databases and AI agents in one fast Windows app. Free, and your data never leaves your PC.</p>
   <div class="cta rise" style="--d:.85s">${dlBtn()}<button type="button" class="btn lg" data-film="en">${ic('play')} Watch the film</button></div>
