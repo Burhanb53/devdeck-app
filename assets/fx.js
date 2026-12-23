@@ -145,7 +145,7 @@
       cats.forEach(function (s, i) {
         var n = $$('.fm:not(.hide)', s).length
         s.classList.toggle('hide', n === 0)
-        var cnt = $('[data-n]', s); if (cnt) { cnt.textContent = n; var u = $('[data-u]', s); if (u) u.textContent = n === 1 ? 'page' : 'pages' }
+        var cnt = $('[data-n]', s); if (cnt) { cnt.textContent = n; var u = $('[data-u]', s); if (u) u.textContent = n === 1 ? u.getAttribute('data-one') || 'page' : u.getAttribute('data-many') || 'pages' }
         if (tocHeads[i]) tocHeads[i].style.display = n ? '' : 'none'
       })
       tocLinks.forEach(function (a) { var c = $('#' + a.getAttribute('data-for')); a.style.display = c && c.classList.contains('hide') ? 'none' : '' })

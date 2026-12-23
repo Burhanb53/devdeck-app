@@ -7,6 +7,10 @@ import { CATS, MODULES, SAFETY, INTEGRATIONS, FAQ, PERSONAS } from './data.mjs'
 import { filmDialog } from './cinema.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
+// every service of the app's Integrations page: tabs (see) and buttons (do), exported from the app
+const SERVICES = JSON.parse(fs.readFileSync(path.join(here, 'integrations.json'), 'utf8'))
+const SCATS = [...new Set(SERVICES.map((s) => s.cat))]
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const root = path.resolve(here, '..')
 const LUCIDE = process.env.LUCIDE_DIR || path.resolve(root, '../DevDeck/node_modules/lucide-react/dist/esm/icons')
 const REPO = 'Burhanb53/devdeck-app'
@@ -34,7 +38,7 @@ for (const m of MODULES) used.add(m.icon)
 for (const c of CATS) used.add(c.icon)
 for (const s of SAFETY) used.add(s.icon)
 for (const p of PERSONAS) used.add(p.icon)
-;['check', 'download', 'arrow-right', 'menu', 'x', 'sun', 'moon', 'search', 'chevron-down', 'shield-check', 'lock', 'play', 'zap', 'git-merge', 'rocket', 'octagon-alert', 'monitor', 'heart-pulse', 'eye', 'terminal', 'book-open', 'users', 'layers', 'flask-conical', 'webhook'].forEach((n) => used.add(n))
+;['check', 'download', 'arrow-right', 'menu', 'x', 'sun', 'moon', 'search', 'chevron-down', 'shield-check', 'lock', 'play', 'zap', 'git-merge', 'rocket', 'octagon-alert', 'monitor', 'heart-pulse', 'eye', 'terminal', 'book-open', 'users', 'layers', 'flask-conical', 'webhook', 'cable'].forEach((n) => used.add(n))
 for (const n of used) await loadIcon(n)
 const ic = (name, cls = '') => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${iconCache.get(name)}</svg>`
 const GH = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>`
@@ -100,7 +104,7 @@ function nav(active) {
         <div class="mega"><div class="mega-in">${mega}<a href="features.html"><span class="mi">${ic('layers')}</span><span><b>All ${MODULES.length} features</b><small>Search and browse every page of the app.</small></span></a></div></div>
       </div>
       ${link('features.html', 'Features')}
-      <a href="index.html#solutions">Solutions</a>
+      ${link('integrations.html', 'Integrations')}
       <a href="index.html#pricing">Pricing</a>
       ${link('docs.html', 'Docs')}
       ${link('changelog.html', 'Changelog')}
@@ -121,8 +125,8 @@ function footer() {
   return `${filmDialog({ ic })}<footer>
   <div class="wrap">
     <div class="cols">
-      <div><a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="28" height="28">DevDeck</a><p>The desktop command center for developers and DevOps engineers. ${MODULES.length}+ tools in one fast window. Local only, no account.</p></div>
-      ${col('Product', [['Features', 'features.html'], ['Solutions', 'index.html#solutions'], ['Pricing', 'index.html#pricing'], ['Download', 'download.html'], ['Changelog', 'changelog.html']])}
+      <div><a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="28" height="28">DevDeck</a><p>The desktop command center for developers and DevOps engineers. ${MODULES.length} tools and 200+ services in one fast window. Local only, no account.</p></div>
+      ${col('Product', [['Features', 'features.html'], ['Integrations', 'integrations.html'], ['Solutions', 'index.html#solutions'], ['Pricing', 'index.html#pricing'], ['Download', 'download.html'], ['Changelog', 'changelog.html']])}
       ${col('Features', CATS.slice(0, 5).map((c) => [c.name, `features.html#cat-${c.id}`]))}
       ${col('Resources', [['Documentation', 'docs.html'], ['Install guide', 'docs.html#install'], ['Troubleshooting', 'docs.html#troubleshooting'], ['FAQ', 'docs.html#faq'], ['Report a problem', `https://github.com/${REPO}/issues`]])}
       ${col('Company', [['Privacy', 'privacy.html'], ['License', 'privacy.html#license'], ['GitHub', `https://github.com/${REPO}`], ['Releases', `https://github.com/${REPO}/releases`]])}
@@ -139,7 +143,7 @@ function footer() {
 `
 }
 
-const announce = `<div class="announce"><div class="wrap"><span class="dot"></span><span>DevDeck <b data-version>1.0</b> is out: Google Cloud, release control, DNS, server health, VPN devices, costs and an activity log.</span><a href="changelog.html">See what's new &rarr;</a></div></div>`
+const announce = `<div class="announce"><div class="wrap"><span class="dot"></span><span>DevDeck <b data-version>1.0</b> is out: 126 more services, an agent for your server, deploys over SSH, Server Doctor and invoices.</span><a href="changelog.html">See what's new &rarr;</a></div></div>`
 
 const dlBtn = (cls = 'primary lg', label = 'Download for Windows') => `<a class="btn ${cls}" data-exe href="https://github.com/${REPO}/releases/latest">${ic('download')} ${label}</a>`
 
@@ -151,7 +155,7 @@ function modCard(m) {
 }
 
 import { home as homeFn } from './home.mjs'
-const home = () => homeFn({ head, nav, footer, announce, dlBtn, tick, ic, esc, modCard, REPO, SITE })
+const home = () => homeFn({ SERVICES, SCATS, slug, head, nav, footer, announce, dlBtn, tick, ic, esc, modCard, REPO, SITE })
 
 function features() {
   const sections = CATS.map((c) => {
@@ -165,7 +169,7 @@ function features() {
   }).join('')
   const toc = CATS.map((c) => `<div class="h">${c.name}</div>` + MODULES.filter((m) => m.cat === c.id).map((m) => `<a href="#m-${m.id}" data-for="m-${m.id}">${esc(m.name)}</a>`).join('')).join('')
   const chips = `<button type="button" class="on" data-filter="all">All</button>` + CATS.map((c) => `<button type="button" data-filter="${c.id}">${c.name}</button>`).join('')
-  return head({ title: `DevDeck Features: ${MODULES.length} tools for developers and DevOps`, image: 'assets/og/og-features.png', desc: 'The complete DevDeck feature catalog: GitHub, deployments, servers, databases, Docker, Kubernetes, AWS, Azure, monitoring, incidents, AI, inbox, Slack, client work and more.', page: 'features.html' }) +
+  return head({ title: `DevDeck Features: ${MODULES.length} tools for developers and DevOps`, image: 'assets/og/og-features.png', desc: 'The complete DevDeck feature catalog: GitHub, GitLab, deployments, servers, databases, Docker, Kubernetes, clouds, monitoring, incidents, AI, mail, chat, calendar, invoices and more.', page: 'features.html' }) +
     nav('features.html') + `
 <main id="main">
 <div class="wrap"><div class="page-head"><div class="eyebrow">Features</div><h1>Everything DevDeck <span class="grad">can do.</span></h1><p>${MODULES.length} pages across ${CATS.length} areas. Each one replaces a tool, a dashboard or a login you used to open separately. Search, filter or just scroll.</p></div></div>
@@ -182,15 +186,43 @@ function features() {
 ` + footer()
 }
 
+function integrations() {
+  const card = (s) => {
+    const more = s.do.length > 9 ? ` and ${s.do.length - 9} more` : ''
+    return `<article class="card fm svc" id="s-${s.id}" data-cat="${slug(s.cat)}" data-search="${esc((s.name + ' ' + s.cat + ' ' + s.see.join(' ') + ' ' + s.do.join(' ')).toLowerCase())}"><h3>${esc(s.name)}</h3><p><b>See</b> ${esc(s.see.join(', '))}</p><p><b>Do</b> ${s.do.length ? esc(s.do.slice(0, 9).join(', ')) + more : 'Read only'}</p></article>`
+  }
+  const sections = SCATS.map((c) => { const l = SERVICES.filter((s) => s.cat === c); return `<section class="f-cat" id="cat-${slug(c)}" data-cat="${slug(c)}"><header><div><h2>${esc(c)}</h2></div><span class="count"><span data-n>${l.length}</span> <span data-u data-one="service" data-many="services">services</span></span></header><div class="mgrid svc-grid">${l.map(card).join('')}</div></section>` }).join('')
+  const toc = SCATS.map((c) => `<div class="h">${esc(c)}</div>` + SERVICES.filter((s) => s.cat === c).map((s) => `<a href="#s-${s.id}" data-for="s-${s.id}">${esc(s.name)}</a>`).join('')).join('')
+  const chips = `<button type="button" class="on" data-filter="all">All</button>` + SCATS.map((c) => `<button type="button" data-filter="${slug(c)}">${esc(c)}</button>`).join('')
+  return head({ title: 'DevDeck Integrations: 200+ services in one Windows app', image: 'assets/og/og-integrations.png', desc: 'Every service DevDeck works with: Bitbucket, Jenkins, Portainer, Stripe, Google Drive, WordPress, Datadog, Shopify and many more, with what you can see and do in each.', page: 'integrations.html' }) +
+    nav('integrations.html') + `
+<main id="main">
+<div class="wrap"><div class="page-head"><div class="eyebrow">Integrations</div><h1>${SERVICES.length} services, <span class="grad">one way to work.</span></h1><p>Connect a service with your own key and it opens inside DevDeck with its own tabs, details, logs and buttons. This list shows what you can see and do in each one.</p></div>
+  <div class="how3"><div class="card"><h3>Your key, your PC</h3><p>Keys are encrypted with your Windows account and only sent to the service they belong to.</p></div><div class="card"><h3>Changes need a press</h3><p>Lists only read. Most changes can be undone for a few minutes, and dangerous ones ask you to type the name.</p></div><div class="card"><h3>A guide for each</h3><p>The Connect window shows the steps, the link and the exact permissions to choose.</p></div></div></div>
+<div class="f-tools"><div class="wrap">
+  <label class="search">${ic('search')}<span class="sr">Search integrations</span><input id="f-search" type="search" placeholder="Search, e.g. invoices" autocomplete="off"></label>
+  <div class="chips" id="f-chips">${chips}</div>
+</div></div>
+<div class="wrap f-layout">
+  <aside class="toc" id="f-toc" aria-label="Service index">${toc}</aside>
+  <div id="f-list">${sections}<div class="no-results" id="f-none"><b>No service matches that search.</b><br>It may have its own page: see the list below.</div></div>
+</div>
+<section class="tight"><div class="wrap"><div class="section-head center"><h2>With a page of their own</h2><p>These are built into DevDeck directly.</p></div><div class="integ">${INTEGRATIONS.map(([h, list]) => `<div class="card"><h3>${esc(h)}</h3><div class="minilist">${list.map((t) => `<span class="pillx">${esc(t)}</span>`).join('')}</div></div>`).join('')}</div>
+  <p class="fine-note">All names and marks belong to their owners. DevDeck is not affiliated with them. What a button may do depends on the permissions of your key and your plan at that service.</p></div></section>
+<section class="tight"><div class="wrap"><div class="final fade"><h2>Bring your services. <span class="grad">Keep one window.</span></h2><p>Free for Windows 10 and 11. No account.</p><div class="cta">${dlBtn()}<a class="btn lg" href="docs.html#integrations">How to connect</a></div></div></div></section>
+</main>
+` + footer()
+}
+
 function download() {
   return head({ title: 'Download DevDeck for Windows (free)', image: 'assets/og/og-download.png', desc: 'Download the latest DevDeck for Windows 10 and 11. Free, no account, installs without admin rights. EXE installer and MSI package for IT.', page: 'download.html' }) +
     nav('download.html') + `
 <main id="main"><div class="wrap mid">
   <div class="page-head center"><div class="eyebrow">Download</div><h1>DevDeck <span class="grad" data-version data-sk>1.0</span></h1><p>Released <span data-date>recently</span>. Free for Windows 10 and 11 (64-bit). No account, no admin rights.</p></div>
   <div class="dl-grid">
-    <div class="card dl recommended"><div class="file"><div class="fic">${ic('download')}</div><div><h3>Windows installer (.exe)</h3><div class="sub"><span data-exe-name>DevDeck-Setup.exe</span> &middot; <span data-exe-size>about 120 MB</span> &middot; recommended</div></div></div>
+    <div class="card dl recommended"><div class="file"><div class="fic">${ic('download')}</div><div><h3>Windows installer (.exe)</h3><div class="sub"><span data-exe-name>DevDeck-Setup.exe</span> &middot; <span data-exe-size>about 127 MB</span> &middot; recommended</div></div></div>
       <a class="btn primary lg" data-exe href="https://github.com/${REPO}/releases/latest">${ic('download')} Download .exe</a></div>
-    <div class="card dl"><div class="file"><div class="fic">${ic('layers')}</div><div><h3>MSI package (.msi)</h3><div class="sub"><span data-msi-name>DevDeck.msi</span> &middot; <span data-msi-size>about 125 MB</span> &middot; for IT teams</div></div></div>
+    <div class="card dl"><div class="file"><div class="fic">${ic('layers')}</div><div><h3>MSI package (.msi)</h3><div class="sub"><span data-msi-name>DevDeck.msi</span> &middot; <span data-msi-size>about 132 MB</span> &middot; for IT teams</div></div></div>
       <a class="btn lg" data-msi href="https://github.com/${REPO}/releases/latest">${ic('download')} Download .msi</a></div>
   </div>
   <div class="note warn" style="margin-top:20px"><b>"Windows protected your PC"?</b> That is Windows SmartScreen. It shows for new apps that are not code-signed yet. Click <b>More info</b>, then <b>Run anyway</b>. The installer only writes to your own user folder.</div>
@@ -231,7 +263,7 @@ function changelog() {
   return head({ title: 'DevDeck Changelog: release notes and downloads', image: 'assets/og/og-changelog.png', desc: 'Every DevDeck release: new features, fixes and downloads.', page: 'changelog.html' }) +
     nav('changelog.html') + `
 <main id="main"><div class="wrap mid">
-  <div class="page-head"><div class="eyebrow">Changelog</div><h1>What's new in <span class="grad">DevDeck</span></h1><p>New features and fixes in every version. To update, download the latest installer and run it over your current version. Your data stays.</p></div>
+  <div class="page-head"><div class="eyebrow">Changelog</div><h1>What's new in <span class="grad">DevDeck</span></h1><p>New features and fixes in every version. DevDeck finds updates by itself and installs them when you quit or press Restart. Your data stays.</p></div>
   <div data-changelog style="padding-bottom:90px">${sk}</div>
 </div></main>
 ` + footer()
@@ -242,11 +274,11 @@ function docs() {
   const extra = fs.readFileSync(path.join(here, 'content/docs-extra.html'), 'utf8')
   const [exA, exB] = extra.split('<!--SPLIT-->')
   const merged = body.replace('<h2 id="github">', exA + '\n    <h2 id="github">').replace('<h2 id="safety">', exB + '\n    <h2 id="safety">')
-  const toc = `<div class="h">Get started</div><a href="#install">Install</a><a href="#first-run">First run</a><a href="#shortcuts">Shortcuts</a>
+  const toc = `<div class="h">Get started</div><a href="#install">Install</a><a href="#first-run">First run</a><a href="#whats-new">New in 1.2</a><a href="#shortcuts">Shortcuts</a>
     <div class="h">Manage</div><a href="#update">Update</a><a href="#uninstall">Uninstall</a><a href="#data">Your data &amp; backups</a><a href="#it">For IT teams</a>
-    <div class="h">Use</div><a href="#projects">Projects &amp; terminal</a><a href="#api">API client &amp; Toolbox</a><a href="#github">GitHub</a><a href="#deployments">Deployments</a><a href="#ai-buttons">AI buttons</a><a href="#comms">Inbox, Slack &amp; Calendar</a><a href="#incidents">Incidents &amp; monitoring</a><a href="#cloud">Cloud &amp; networks</a><a href="#ai">AI tools</a><a href="#servers">Servers &amp; databases</a><a href="#k8s">Docker &amp; Kubernetes</a><a href="#runbooks">Runbooks</a><a href="#clients">Client work</a><a href="#desktop">Widgets, command bar &amp; CLI</a>
+    <div class="h">Use</div><a href="#projects">Projects &amp; terminal</a><a href="#api">API client &amp; Toolbox</a><a href="#github">GitHub &amp; GitLab</a><a href="#checks">Dependencies &amp; readiness</a><a href="#deployments">Deployments</a><a href="#ship">Deploy to server</a><a href="#integrations">Integrations</a><a href="#ai-buttons">AI buttons</a><a href="#ask">Ask DevDeck</a><a href="#comms">Mail, chat &amp; calendar</a><a href="#incidents">Incidents &amp; monitoring</a><a href="#agent">DevDeck Agent</a><a href="#doctor">Server Doctor</a><a href="#cloud">Cloud &amp; networks</a><a href="#ai">AI tools</a><a href="#servers">Servers &amp; databases</a><a href="#k8s">Docker &amp; Kubernetes</a><a href="#runbooks">Runbooks</a><a href="#clients">Client work &amp; invoices</a><a href="#notes">Notes &amp; docs</a><a href="#desktop">Widgets, command bar &amp; CLI</a>
     <div class="h">Help</div><a href="#safety">Safety rules</a><a href="#troubleshooting">Troubleshooting</a><a href="#faq">FAQ</a>`
-  return head({ title: 'DevDeck Docs: install, set up and use every feature', image: 'assets/og/og-docs.png', desc: 'Install DevDeck, finish setup and learn GitHub, deployments, AI, servers, databases, Kubernetes, runbooks, monitoring and safety rules.', page: 'docs.html' }) +
+  return head({ title: 'DevDeck Docs: install, set up and use every feature', image: 'assets/og/og-docs.png', desc: 'Install DevDeck, finish setup and learn integrations, the agent, deploys, GitHub, AI, servers, databases, Kubernetes, invoices, monitoring and safety rules.', page: 'docs.html' }) +
     nav('docs.html') + `
 <main id="main"><div class="wrap docs">
   <aside class="toc" id="d-toc" aria-label="Documentation">${toc}</aside>
@@ -280,10 +312,10 @@ function notFound() {
 }
 
 // ------------------------------------------------------------------ write
-const pages = { 'index.html': home(), 'features.html': features(), 'download.html': download(), 'changelog.html': changelog(), 'docs.html': docs(), 'privacy.html': privacy(), '404.html': notFound() }
+const pages = { 'index.html': home(), 'features.html': features(), 'integrations.html': integrations(), 'download.html': download(), 'changelog.html': changelog(), 'docs.html': docs(), 'privacy.html': privacy(), '404.html': notFound() }
 for (const [file, html] of Object.entries(pages)) {
   fs.writeFileSync(path.join(root, file), html)
   console.log('wrote', file, (html.length / 1024).toFixed(1) + ' KB')
 }
-fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'features.html', 'download.html', 'changelog.html', 'docs.html', 'privacy.html'].map((p) => p.replace('.html', '')).map((p) => `  <url><loc>${SITE}${p}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('\n')}\n</urlset>\n`)
+fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'features.html', 'integrations.html', 'download.html', 'changelog.html', 'docs.html', 'privacy.html'].map((p) => p.replace('.html', '')).map((p) => `  <url><loc>${SITE}${p}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('\n')}\n</urlset>\n`)
 fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`)

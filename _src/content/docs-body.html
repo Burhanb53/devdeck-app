@@ -16,6 +16,16 @@
     </ul>
     <p>Run it again at any time from <strong>Settings &gt; Run setup again</strong>.</p>
 
+    <h2 id="whats-new">New in 1.2</h2>
+    <ul>
+      <li><strong><a href="#integrations">Integrations</a></strong>: 126 more services with their own tabs, details and buttons.</li>
+      <li><strong><a href="#agent">DevDeck Agent</a></strong>: checks, alerts, reports and database backups from your own server while your PC is off.</li>
+      <li><strong><a href="#ship">Deploy to server</a></strong>, <strong><a href="#doctor">Server Doctor</a></strong> and <strong><a href="#checks">Production readiness</a></strong> for sites on your own VPS or cPanel.</li>
+      <li><strong><a href="#comms">Inbox, Messaging and Calendar</a></strong> rebuilt, and <strong><a href="#clients">invoices</a></strong> from your tracked time.</li>
+      <li><strong><a href="#ask">Ask DevDeck</a></strong>: one question about everything it watches.</li>
+    </ul>
+    <p>Slack is now a tab of the <strong>Messaging</strong> page. The sidebar has a search box, and you can pin the pages you use most. See the <a href="changelog.html">changelog</a> for the full list.</p>
+
     <h2 id="shortcuts">Shortcuts</h2>
     <div class="card table-card"><table>
       <tr><td style="width:40%"><kbd>Ctrl</kbd> <kbd>K</kbd></td><td>Search and run anything inside DevDeck</td></tr>
@@ -26,10 +36,11 @@
 
     <h2 id="update">Update</h2>
     <ol>
-      <li>Check the <a href="changelog.html">changelog</a> for the newest version. Your current version is shown next to the DevDeck logo in the app.</li>
-      <li>Quit DevDeck from the tray icon.</li>
-      <li>Download the new installer and run it. It replaces the old version in place.</li>
+      <li>DevDeck looks for a new version by itself, downloads it in the background and tells you when it is ready.</li>
+      <li>Press <strong>Restart to update</strong>, or just quit DevDeck: the update installs then. It never restarts by itself.</li>
+      <li>To look now, open <strong>Settings</strong> and press <strong>Check for updates</strong>.</li>
     </ol>
+    <p><strong>From version 1.0.0:</strong> that version has no updater. Quit DevDeck from the tray icon, download the new <a href="download.html">installer</a> and run it over the old version.</p>
     <p>Your projects, servers, passwords and settings are kept. To go back, install an older version from the <a href="download.html">download page</a> the same way.</p>
 
     <h2 id="uninstall">Uninstall</h2>
@@ -54,7 +65,7 @@
     <pre class="cmd">msiexec /i DevDeck-&lt;version&gt;.msi /qn
 DevDeck-Setup-&lt;version&gt;.exe /S
 "%LOCALAPPDATA%\Programs\devdeck\Uninstall DevDeck.exe" /S</pre>
-    <p>DevDeck needs no admin rights and makes no calls home. See <a href="privacy.html">Privacy</a> for the full list of network calls.</p>
+    <p>DevDeck needs no admin rights and sends no usage data. It checks GitHub for updates; to turn that off, put <code>{"updates":"off"}</code> (or <code>"notify"</code> to only be told) in <code>%ProgramData%\DevDeck\policy.json</code>. See <a href="privacy.html">Privacy</a> for the full list of network calls.</p>
 
     <h2 id="github">GitHub</h2>
     <p>The <strong>GitHub</strong> page uses the GitHub CLI login you already have, so DevDeck never sees your token. If you have not signed in yet: <code>winget install GitHub.cli</code>, then <code>gh auth login</code> in a terminal.</p>
@@ -67,13 +78,51 @@ DevDeck-Setup-&lt;version&gt;.exe /S
       <li>Use the account menu at the top if <code>gh</code> has several logins. DevDeck never deletes or archives repositories or changes visibility; do that on github.com.</li>
     </ul>
 
+    <h3 id="gitlab">GitLab</h3>
+    <p>Open <strong>GitLab</strong> and enter the address (<code>https://gitlab.com</code> or your own server) and a personal access token: <code>read_api</code> to look, <code>api</code> to comment, approve and retry. You see your to-dos, merge requests, issues and pipelines, with job logs. Merging opens in the browser.</p>
+
+    <h2 id="checks">Dependencies &amp; Production readiness</h2>
+    <p><strong>Dependencies</strong>: choose a project and press <strong>Check</strong>. DevDeck lists outdated and vulnerable packages from npm, pnpm, Composer and pip, Dependabot alerts through <code>gh</code>, and Snyk if its command is installed. Nothing is changed.</p>
+    <p><strong>Production readiness</strong> checks a project before it goes live:</p>
+    <ol>
+      <li>Add the folder on the <strong>Projects</strong> page.</li>
+      <li>Open <strong>Production readiness</strong>, choose the project and, if you like, type the address of the live site.</li>
+      <li>Press <strong>Check</strong>. Fix what is <strong>missing</strong> first, then what is <strong>to check</strong>, and press Check again.</li>
+    </ol>
+    <p>It looks for secrets in git, debug mode, missing CSRF protection, SQL injection and XSS patterns, https, security headers, exposed files, backups, tests and more. The rules catch common mistakes, not every bug, so it does not replace a security review.</p>
+
     <h2 id="deployments">Deployments</h2>
-    <p><strong>Deployments</strong> shows every deploy from Vercel, Netlify, Render and Cloudflare Pages, plus Fly.io (view only). Click <strong>Connect a service</strong> and paste an API token (the dialog links to where each service creates one; Cloudflare also needs your Account ID).</p>
+    <p><strong>Deployments</strong> shows every deploy from Vercel, Netlify, Render, Cloudflare Pages, Heroku and DigitalOcean App Platform, plus Fly.io (view only) and AWS Amplify, CodePipeline and ECS through your <code>aws</code> CLI. Click <strong>Connect a service</strong> and paste an API token (the dialog links to where each service creates one; Cloudflare also needs your Account ID).</p>
     <ul>
       <li>Actions per deploy: <strong>Redeploy</strong>, <strong>Roll back to this deploy</strong>, <strong>Cancel build</strong>, open the site or the logs.</li>
       <li>Anything that changes production needs the project name typed first.</li>
       <li><strong>Environment variable names</strong> are listed, never their values.</li>
       <li>Tokens are encrypted on your PC and only sent to that service. Turn the <strong>Alert</strong> box on a connection to get a notification when a deploy fails.</li>
+    </ul>
+
+    <h2 id="ship">Deploy to server</h2>
+    <p>For projects on your own VPS or a cPanel plan with SSH access. FTP-only hosting is not supported.</p>
+    <ol>
+      <li>Save the server on the <strong>Servers</strong> page and the project on the <strong>Projects</strong> page.</li>
+      <li>Open <strong>Deploy to server</strong> and press <strong>New target</strong>: the project, the server, the folder, the commands to run and the restart command. DevDeck suggests commands for your stack.</li>
+      <li>Choose how the code gets there: the server pulls from git, or DevDeck uploads the committed files. Your <code>.env</code> is never uploaded.</li>
+      <li>Press <strong>Check before deploying</strong>, then <strong>Deploy</strong>. A production server asks for the target name.</li>
+    </ol>
+    <p>Each deploy backs up the live files to <code>~/.devdeck-deploys</code> on the server, puts the new code in place, runs your commands, restarts and opens the site. If the site does not answer and automatic rollback is on, the old files come back. You can also press <strong>Roll back</strong> on any deploy in the history. Databases are not rolled back, so back them up before a migration.</p>
+
+    <h2 id="integrations">Integrations</h2>
+    <p>The <strong>Integrations</strong> page connects 126 more services. The <a href="integrations.html">integrations list</a> shows what you can see and do in each.</p>
+    <ol>
+      <li>Press <strong>Connect</strong> and choose the service.</li>
+      <li>Open <strong>How to set this up</strong>: it has the steps, the link to the page where you get the key, and the permissions to choose.</li>
+      <li>Fill in the fields and press <strong>Save</strong>. Google Drive, Gmail, Dropbox, Xero and some others open a sign-in in your browser instead, through an app you create in your own account there.</li>
+      <li>Pick a tab. Press the arrow on a row for details and logs, or its three-dot menu for the actions.</li>
+    </ol>
+    <ul>
+      <li>Opening and listing only reads. Changes happen on a button press, and dangerous ones ask you to type the name.</li>
+      <li><strong>Undo</strong> takes most changes back for a few minutes. Refunds, voids and permanent deletes cannot be undone.</li>
+      <li>Secret managers show names only. <strong>Copy the value</strong> puts a value on the clipboard, which is cleared after 60 seconds.</li>
+      <li>DNS changes at GoDaddy, Porkbun and Namecheap save the old records to a file first.</li>
     </ul>
 
     <h2 id="ai-buttons">AI buttons everywhere</h2>
@@ -86,25 +135,46 @@ DevDeck-Setup-&lt;version&gt;.exe /S
     <p>A button sends text only when you press it. Passwords, tokens and private keys are removed first, and the window shows which provider receives it and whether that is a local model. You can edit the answer, copy it, ask again with a hint, or put it into the page. AI can be wrong, so check it before you send anything.</p>
     <p><strong>Several accounts:</strong> add as many providers as you like (for example a work and a personal OpenAI key). For subscriptions, <strong>Claude accounts</strong> switches Claude logins, and <strong>AI hub &gt; Coding agents &gt; Codex accounts</strong> keeps several Codex CLI logins, each in its own folder.</p>
 
-    <h2 id="comms">Inbox, Slack, Microsoft 365 &amp; Calendar</h2>
+    <h2 id="ask">Ask DevDeck</h2>
+    <p>Type a question such as "What needs me today?" and press <strong>Ask</strong>. DevDeck sends a short summary of your sites, servers, domains, tasks and alerts with it to the AI provider you set as default. Press <strong>What is sent</strong> to read the exact text first. Server addresses, notes, mail, chat and app activity are never part of it.</p>
+
+    <h2 id="comms">Mail, chat &amp; calendar</h2>
     <ul>
-      <li><strong>Inbox</strong>: add any IMAP mailbox (Gmail and Outlook need an app password; the page explains how). Read, search, compose, reply and move to Trash. Mail is sent or deleted only when you press the button.</li>
-      <li><strong>Slack</strong>: paste a token for your own Slack app (the page shows the manifest to create it). See unread DMs and mentions, reply and mark as read.</li>
-      <li><strong>Microsoft 365</strong>: sign in with your own Entra app registration (your IT admin may need to approve it) to read Outlook mail, Teams chats and your calendar, and send on a button press.</li>
-      <li><strong>Calendar</strong>: paste an ICS link (Google, Outlook, Apple, Nextcloud). Links are stored encrypted.</li>
+      <li><strong>Inbox</strong>: add any IMAP mailbox (Gmail and Outlook need an app password; the page explains how). Folders, conversations, star, archive, move, snooze and attachments, with keyboard shortcuts. Mail is sent or deleted only when you press the button.</li>
+      <li><strong>Messaging</strong>: unread chats from Slack, Teams, Discord, Google Chat, Mattermost, Rocket.Chat, Zulip and Webex, with a tab for each. For Slack, paste a token of your own Slack app (the page shows the manifest to create it). A message is posted only when you press Send.</li>
+      <li><strong>Microsoft 365</strong>: sign in with your own Entra app registration (your IT admin may need to approve it) to read Outlook mail, Teams chats and channels, your calendar, and OneDrive and SharePoint files (read only). Sending needs a button press.</li>
+      <li><strong>Calendar</strong>: day, week, month and year views. Sign in to Google with your own OAuth client, or use a linked Microsoft 365 account, to create, change and answer events. Any other calendar works read-only through its ICS link.</li>
     </ul>
 
     <h2 id="incidents">Incidents &amp; monitoring</h2>
     <ul>
-      <li><strong>Incidents &amp; tickets</strong>: connect PagerDuty, Opsgenie, Sentry, Jira, Linear, Asana, Trello or ClickUp with your own token. Acknowledge, resolve, comment or move a ticket from DevDeck. <strong>Timeline &amp; post-mortems</strong> keeps a local incident log you can export as Markdown.</li>
+      <li><strong>Incidents &amp; tickets</strong>: connect PagerDuty, Opsgenie, Sentry, Jira, Linear, Asana, Trello or ClickUp with your own token. Create, assign, acknowledge, resolve, comment or move a ticket from DevDeck. <strong>Timeline &amp; post-mortems</strong> keeps a local incident log you can export as Markdown.</li>
       <li><strong>Monitoring</strong>: add your Prometheus, Alertmanager and Grafana servers to see firing alerts, failing targets and run PromQL; silence an alert from here.</li>
       <li><strong>Log search</strong>: query Loki, Elasticsearch / OpenSearch or AWS CloudWatch, save searches and follow live.</li>
-      <li><strong>Uptime &amp; SSL</strong>: site checks, certificate and domain expiry, and webhooks to Slack, Teams, Discord or your own URL (with a <strong>Post a message</strong> button).</li>
+      <li><strong>Uptime &amp; SSL</strong>: site checks, certificate and domain expiry, and alerts to Slack, Teams, Discord, your own URL, or your phone through Telegram, ntfy, Pushover or Gotify.</li>
+    </ul>
+
+    <h2 id="agent">DevDeck Agent</h2>
+    <p>DevDeck watches while it runs in the tray. The optional agent keeps watching when your PC is off. It is a small program on a Linux server of yours, needs Node.js 18 and cron there, and runs once a minute.</p>
+    <ol>
+      <li>Save the server on the <strong>Servers</strong> page and add an alert destination under <strong>Uptime &amp; SSL &gt; Alerts &amp; webhooks</strong>.</li>
+      <li>Open <strong>Agent</strong>, choose the server and press <strong>Use the recommended setup</strong>, or pick what it should watch.</li>
+      <li>Press <strong>Check the server</strong>. Anything marked red shows the command that fixes it.</li>
+      <li>Press <strong>Install the agent</strong>, read what will be stored on the server and confirm. Then press <strong>Send test alert</strong>.</li>
+      <li>After any change to sites, reports or rules, press <strong>Update the agent</strong>.</li>
+    </ol>
+    <p>The <strong>Dashboard</strong> tab shows everything it knows for the last hour, 6 hours, 24 hours, 7 days or 30 days: response times, disk and memory, the share of good results per check, problems and how long they lasted, errors grouped by message, and every alert it sent and whether it arrived. <strong>Is the agent set up well?</strong> checks the agent itself. <strong>Check everything now</strong> runs all checks at once, and <strong>Copy report</strong> gives you the page as text.</p>
+    <ul>
+      <li>One agent is enough: it reaches your other servers with its own key, which can only read a health report and open a tunnel to the databases you picked.</li>
+      <li><strong>Reports</strong>: a summary every hour, every 6 hours, daily or weekly, or only when something is wrong.</li>
+      <li><strong>Alert rules</strong>: your own wording, early warnings, waiting, escalation, reminders and quiet hours. The rule library has 23 to start from.</li>
+      <li><strong>Backups</strong> need the database password on that server, in a file only your user can read. They stay on that server, so copy them elsewhere too.</li>
+      <li><strong>Remove</strong> takes the agent and its key off your servers again.</li>
     </ul>
 
     <h2 id="cloud">Cloud &amp; networks</h2>
     <ul>
-      <li><strong>AWS</strong>, <strong>Azure</strong> (VMs, apps, AKS, costs, Key Vault) and <strong>Kubernetes</strong> use the CLIs you have installed and logged in. <strong>Cloud health</strong> checks every profile, subscription and cluster in one grid, with a cost overview that loads only when you press it (AWS Cost Explorer bills a small fee per request).</li>
+      <li><strong>AWS</strong>, <strong>Azure</strong> (VMs, apps, AKS, costs, Key Vault), <strong>Google Cloud</strong>, <strong>Oracle Cloud</strong> and <strong>Kubernetes</strong> use the CLIs you have installed and logged in. <strong>Hetzner Cloud</strong> uses one API token per project. <strong>Cloud health</strong> checks every profile, subscription and cluster in one grid, with a cost overview that loads only when you press it (AWS Cost Explorer bills a small fee per request).</li>
       <li><strong>VPN &amp; tunnels</strong>: start WireGuard or OpenVPN profiles and keep SSH tunnels open. Servers can go through a jump host.</li>
       <li><strong>Environments</strong>: group servers, databases and sites into dev, staging and production, with production marked everywhere.</li>
     </ul>
@@ -119,14 +189,19 @@ DevDeck-Setup-&lt;version&gt;.exe /S
     <h2 id="servers">Servers &amp; databases</h2>
     <ul>
       <li><strong>Servers</strong>: add any Linux VPS or cPanel host with SSH (password or key). DevDeck keeps one connection open while you work and shows live CPU, memory and disk. <strong>Run command</strong> uses a login shell, so tools like <code>docker</code>, <code>php</code> and <code>node</code> are found just as in your own SSH session.</li>
-      <li><strong>Databases</strong>: imported connections start read-only. Connections marked production ask you to type a confirmation before any write. Restores always take a safety backup first.</li>
+      <li><strong>Databases</strong>: imported connections start read-only. Connections marked production ask you to type a confirmation before any write. Restores always take a safety backup first. Oracle and SQL Server work too, and <strong>Database admin</strong> shows health, live queries and users.</li>
+      <li><strong>Database backups</strong>: open <strong>Databases &gt; Backups</strong> and press <strong>Run backup</strong>. It runs in the background, so you can close the window and keep working. The files go to <code>DevBackups</code> in your user folder. <strong>Stop</strong> ends it, and an incomplete file is never kept. Leave DevDeck running until it is done; the tray is fine.</li>
+      <li><strong>Running in the background</strong>: the bar at the bottom shows what DevDeck is doing, such as a backup, a deploy or a long search. Click it for the full list, including open tunnels, dev servers and what just finished.</li>
     </ul>
+
+    <h2 id="doctor">Server Doctor</h2>
+    <p>Choose a server saved on the Servers page, and the site that is broken if there is one, then press <strong>Diagnose</strong>. DevDeck reads the disk, memory, services, containers, PM2 apps, web server and logs over SSH and lists the causes from the top, with the steps to fix each. Diagnosing only reads. A fix button shows its command and asks first; a production server needs its name typed. Linux servers only.</p>
 
     <h2 id="safety">Safety rules</h2>
     <ul>
-      <li>Nothing that sends or deletes happens by itself: mail, chat messages, merges, deploys, rollbacks, deletions and releases all need a press on that item.</li>
+      <li>Nothing that sends or deletes happens by itself: mail, chat messages, merges, deploys, deletions and releases all need a press on that item. The only automatic rollback is the one you can switch on for a deploy to your own server.</li>
       <li>Production databases are read-only until you confirm; production deploys and rollbacks need the project name typed; restores take a safety backup first; a row edit must affect exactly one row.</li>
-      <li>Secrets are encrypted with Windows DPAPI, never shown again, and only sent to the host they were saved for. Team-sharing exports never contain secrets.</li>
+      <li>Secrets are encrypted with Windows DPAPI, shown only when you ask, and only sent to the host they were saved for. Team-sharing exports never contain secrets.</li>
     </ul>
 
     <h2 id="troubleshooting">Troubleshooting</h2>
@@ -144,18 +219,22 @@ DevDeck-Setup-&lt;version&gt;.exe /S
     <p>They only show when an AI provider is set up. Add one in <strong>AI hub &gt; Providers</strong> (a free local Ollama works) and make sure it has a model selected.</p>
     <h3>A deployment connection shows an error</h3>
     <p>The token was refused or lacks access. Create a new token on that service, open the connection and save it again. For Cloudflare, also check the Account ID.</p>
+    <h3>An integration "refused the key"</h3>
+    <p>The key is wrong, expired or may only read. Open the connection, look at <strong>How to set this up</strong> for the permissions, create a new key and save it. If the message says a sign-in is missing a permission, choose <strong>Edit &gt; Sign in again</strong>.</p>
+    <h3>The Agent page says the agent is silent</h3>
+    <p>The server is off, cron has stopped, or DevDeck cannot reach the server from here. Test the server on the Servers page, then press <strong>Run now</strong>.</p>
     <h3>Something else</h3>
-    <p>Open <strong>Docs &amp; help</strong> in the app (the ? button at the top of every page), or <a href="https://github.com/Burhanb53/devdeck-app/issues">report a problem</a>.</p>
+    <p>Press <strong>How to fix &gt; Copy error report</strong> on the message and send it through <strong>Help &amp; support</strong>. Open <strong>Docs &amp; help</strong> in the app (the ? button at the top of every page), or <a href="https://github.com/Burhanb53/devdeck-app/issues">report a problem</a>.</p>
 
     <h2 id="faq">FAQ</h2>
     <details><summary>Is DevDeck free?</summary><div class="a"><p>Yes. Download it and use it, for personal or client work.</p></div></details>
     <details><summary>Do I need an account?</summary><div class="a"><p>No. There's no sign-up and no login. The name you enter during setup is only used to greet you.</p></div></details>
-    <details><summary>Does it send my code or passwords anywhere?</summary><div class="a"><p>No. DevDeck only connects to the things you add: your servers, databases, websites, cloud CLIs and the AI providers you choose. Secrets are encrypted with Windows DPAPI.</p></div></details>
+    <details><summary>Does it send my code or passwords anywhere?</summary><div class="a"><p>No. DevDeck connects to the things you add: your servers, databases, websites, cloud CLIs, services and the AI providers you choose. It also checks for updates. Secrets are encrypted with Windows DPAPI.</p></div></details>
     <details><summary>Why does Windows warn me when I install it?</summary><div class="a"><p>The installer isn't code-signed yet, so SmartScreen doesn't recognise it. Click More info, then Run anyway. Signing is planned.</p></div></details>
     <details><summary>Is there a Mac or Linux version?</summary><div class="a"><p>Not yet. DevDeck is Windows-only for now.</p></div></details>
     <details><summary>Which AI tools does it support?</summary><div class="a"><p>Claude Code, Codex CLI, Gemini CLI, Qwen Code, GitHub Copilot CLI, opencode and Aider as coding agents. Any OpenAI-compatible or Anthropic API as providers, including local Ollama and LM Studio models.</p></div></details>
-    <details><summary>How do I get updates?</summary><div class="a"><p>Download the newest installer from the <a class="link" href="download.html">download page</a> and run it over your current version. Your data stays.</p></div></details>
+    <details><summary>How do I get updates?</summary><div class="a"><p>DevDeck finds and downloads them by itself, and installs when you quit or press Restart. Version 1.0.0 needs the new <a class="link" href="download.html">installer</a> once. Your data stays.</p></div></details>
     <details><summary>Can I use several AI accounts?</summary><div class="a"><p>Yes. Add as many providers as you like in AI hub (for example a work and a personal key), switch Claude logins in Claude accounts, and add several Codex logins under Coding agents.</p></div></details>
-    <details><summary>Can DevDeck merge pull requests or deploy for me?</summary><div class="a"><p>Yes, when you press the button for that item. Merges, rollbacks and deploys are never automatic, and production changes need a typed confirmation.</p></div></details>
+    <details><summary>Can DevDeck merge pull requests or deploy for me?</summary><div class="a"><p>Yes, when you press the button for that item. Merges and deploys are never automatic, and production changes need a typed confirmation. A deploy to your own server can roll back by itself if you switch that on.</p></div></details>
     <details><summary>Does the GitHub page see my token?</summary><div class="a"><p>No. It uses your GitHub CLI login. The token stays in the CLI.</p></div></details>
     <details><summary>Can my team use it?</summary><div class="a"><p>Yes. Each person installs it on their own PC. Use <strong>Team sharing</strong> to hand over servers, projects and runbooks without secrets. IT teams can roll out the MSI.</p></div></details>

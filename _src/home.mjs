@@ -1,20 +1,29 @@
 // The home page, written as a story: the problem (a bad morning), the day with DevDeck, the trust moment, the proof, the offer.
-import { CATS, MODULES, FAQ, INTEGRATIONS, PERSONAS } from './data.mjs'
+import { CATS, MODULES, FAQ, PERSONAS } from './data.mjs'
 import { hero as heroHtml, story as storyHtml } from './visuals.mjs'
 import { chaos, film, scenes, wall, vows, finale } from './cinema.mjs'
 
-export function home(c) {
-  const { head, nav, footer, announce, dlBtn, tick, ic, esc, modCard, REPO, SITE } = c
+const NEW = [
+  { t: 'Deploy to your own server', p: 'Backup first, then the new code, your commands and a check of the site. If the check fails, it can roll back by itself.', img: 'ship', to: 'features.html#m-ship' },
+  { t: 'An agent that never sleeps', p: 'Install it on your own Linux server. It checks, alerts and backs up databases while your PC is off, and shows 30 days of history on one dashboard.', img: 'agent', to: 'features.html#m-agent' },
+  { t: 'Server Doctor', p: 'The site is down? It looks over SSH and tells you what broke, why, and what to do next.', img: 'doctor', to: 'features.html#m-doctor' },
+  { t: 'A real calendar', p: 'Google and Outlook side by side. Create, move and answer meetings in day, week, month or year view.', img: 'calendar', to: 'features.html#m-calendar' },
+  { t: 'Hours into invoices', p: 'Unbilled time becomes a numbered invoice and a PDF. The same hour is never billed twice.', img: 'invoices', to: 'features.html#m-reports' },
+  { t: 'Ready for production?', p: 'One check of your project and its site against the go-live list, with a fix for each missing item.', img: 'readiness', to: 'features.html#m-readiness' }
+]
 
-  const marquee1 = ['GitHub', 'Claude Code', 'Codex CLI', 'Gemini CLI', 'OpenAI', 'Ollama', 'Docker', 'Kubernetes', 'AWS', 'Azure', 'Vercel', 'Netlify', 'Slack', 'Microsoft 365']
-  const marquee2 = ['Jira', 'Linear', 'PagerDuty', 'Sentry', 'Prometheus', 'Grafana', 'Loki', 'MySQL', 'PostgreSQL', 'MongoDB', 'Redis', 'Cloudflare', 'Render', 'WireGuard']
+export function home(c) {
+  const { SERVICES, SCATS, slug, head, nav, footer, announce, dlBtn, tick, ic, esc, modCard, REPO, SITE } = c
+
+  const marquee1 = ['GitHub', 'GitLab', 'Bitbucket', 'Jenkins', 'Claude Code', 'Codex CLI', 'OpenAI', 'Docker', 'Kubernetes', 'AWS', 'Azure', 'Google Cloud', 'Oracle Cloud', 'Vercel', 'Slack', 'Microsoft 365', 'Google Drive', 'Stripe']
+  const marquee2 = ['Jira', 'Linear', 'PagerDuty', 'Sentry', 'Datadog', 'Grafana', 'MySQL', 'PostgreSQL', 'MongoDB', 'Supabase', 'WordPress', 'Shopify', 'cPanel', 'Portainer', 'Cloudflare', 'Zoom', 'Xero', 'WireGuard']
   const pill = (t) => `<span class="tool"><b>${esc(t.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase())}</b>${esc(t)}</span>`
 
   const explorer = CATS.map((cat, i) => `<div class="panel${i === 0 ? ' on' : ''}" data-panel="x-${cat.id}"><div class="explorer-grid">${MODULES.filter((m) => m.cat === cat.id).map(modCard).join('')}</div></div>`).join('')
   const explorerTabs = CATS.map((cat, i) => `<button type="button" data-tab="x-${cat.id}"${i === 0 ? ' class="on"' : ''}>${ic(cat.icon)}${cat.name}</button>`).join('')
   const jsonld = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'DevDeck', applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows 10, Windows 11', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Desktop command center for developers and DevOps engineers: GitHub, deployments, servers, databases, Docker, Kubernetes, AWS, Azure, monitoring, incidents, AI and client work in one app.', url: SITE })}</script>`
 
-  return head({ title: 'DevDeck: Desktop command center for developers & DevOps', desc: `One Windows app for GitHub, deployments, servers, databases, Docker, Kubernetes, AWS, Azure, monitoring, incidents, AI and client work. ${MODULES.length}+ tools. Free, local only, no account.`, page: 'index.html', extra: jsonld }) +
+  return head({ title: 'DevDeck: Desktop command center for developers & DevOps', desc: `One Windows app for GitHub, deployments, servers, databases, Docker, Kubernetes, AWS, Azure, monitoring, incidents, AI and client work. ${MODULES.length} tools, 200+ services. Free, local only, no account.`, page: 'index.html', extra: jsonld }) +
     announce + nav('index.html') + `
 <main id="main">
 ${heroHtml({ ic, dlBtn, tick, REPO })}
@@ -30,6 +39,17 @@ ${film({ ic })}
 </div></section>
 
 ${scenes({ ic })}
+
+<section id="new" class="divider"><div class="wrap">
+  <div class="section-head center fade"><div class="eyebrow">New in 1.2</div><h2>The biggest update <span class="grad">so far.</span></h2><p>Your own servers, your clients' services and your invoices are now part of the same window.</p></div>
+  <div class="newg">${NEW.map((n) => `<a class="card new-c fade" href="${n.to}"><div class="new-t"><h3>${n.t}</h3><p>${n.p}</p></div><img src="assets/screens/${n.img}.webp" alt="DevDeck screen: ${n.t}" width="1400" height="880" loading="lazy"></a>`).join('')}</div>
+</div></section>
+
+<section id="integrations"><div class="wrap">
+  <div class="section-head center fade"><div class="eyebrow">Integrations</div><h2>${SERVICES.length} more services, <span class="grad">same buttons.</span></h2><p>Each one opens with its own tabs, details and logs. Learn one and you know them all.</p></div>
+  <div class="svc-cats">${SCATS.map((c) => { const l = SERVICES.filter((s) => s.cat === c); return `<a class="card fade" href="integrations.html#cat-${slug(c)}"><b>${esc(c)}</b><small>${esc(l.slice(0, 5).map((s) => s.name.replace(/ \(.*/, '')).join(', '))}${l.length > 5 ? ` and ${l.length - 5} more` : ''}</small></a>` }).join('')}</div>
+  <p class="center" style="margin-top:30px"><a class="btn" href="integrations.html">See what each one can do ${ic('arrow-right')}</a></p>
+</div></section>
 
 ${storyHtml({ ic })}
 
@@ -60,7 +80,6 @@ ${wall()}
   <div class="section-head center fade"><div class="eyebrow">And everything else</div><h2>${MODULES.length} pages. <span class="grad">Nothing hidden.</span></h2><p>Pick an area to see what is inside. Each card opens the full list of what it can do.</p></div>
   <div class="seg-wrap"><div class="seg" role="tablist" data-tabs="explorer">${explorerTabs}</div></div>
   <div data-panels="explorer">${explorer}</div>
-  <details class="integ-more"><summary>${ic('layers')} See all 60+ integrations</summary><div class="integ">${INTEGRATIONS.map(([h, list]) => `<div class="card"><h3>${h}</h3><div class="minilist">${list.map((t) => `<span class="pillx">${esc(t)}</span>`).join('')}</div></div>`).join('')}</div></details>
   <p class="center" style="margin-top:30px"><a class="btn" href="features.html">Open the full feature catalog ${ic('arrow-right')}</a></p>
 </div></section>
 

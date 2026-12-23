@@ -10,7 +10,8 @@ const root = path.resolve(here, '..')
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 const pages = [
   ['og-home', { k: 'Desktop command center', t: 'Your whole dev day, in *one window.*', d: 'Pull requests, deployments, servers, databases, clusters and AI agents in one fast Windows app.' }],
-  ['og-features', { k: '50 tools, 7 areas', t: 'Everything DevDeck *can do.*', d: 'GitHub, Kubernetes, AWS, Azure, servers, databases, monitoring, incidents, AI and client work.', s: 'github-pr.png' }],
+  ['og-features', { k: '72 tools, 7 areas', t: 'Everything DevDeck *can do.*', d: 'GitHub, Kubernetes, AWS, Azure, servers, databases, monitoring, incidents, AI and client work.', s: 'github-pr.png' }],
+  ['og-integrations', { k: 'Integrations', t: '200+ services, *one window.*', d: 'Bitbucket, Jenkins, Portainer, Stripe, Google Drive, WordPress and many more, with your own keys.', s: 'integrations.png' }],
   ['og-download', { k: 'Free for Windows', t: 'Download *DevDeck.*', d: 'EXE installer and MSI package. No account, no admin rights, installs in two minutes.' }],
   ['og-docs', { k: 'Documentation', t: 'Install, set up and *master it.*', d: 'Guides for every feature: GitHub, deployments, Kubernetes, runbooks, AI, safety rules and FAQ.', s: 'toolbox.png' }],
   ['og-changelog', { k: 'Changelog', t: 'What is *new in DevDeck.*', d: 'Release notes and downloads for every version.', s: 'deployments.png' }],

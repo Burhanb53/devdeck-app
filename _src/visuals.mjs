@@ -5,7 +5,7 @@ const words = (t, start = 0) => t.split(' ').map((w, i) => `<span class="w"><i s
 
 export function hero({ ic, dlBtn, tick, REPO }) {
   return `<section class="hero"><div class="wrap">
-  <a class="pill rise" style="--d:.05s" href="changelog.html"><span class="tag">v<span data-version>1.0.0</span></span><span>GitHub, Deployments and AI on every page</span>${ic('arrow-right')}</a>
+  <a class="pill rise" style="--d:.05s" href="changelog.html"><span class="tag">v<span data-version>1.0.0</span></span><span>126 more services, an agent and deploys to your server</span>${ic('arrow-right')}</a>
   <h1 aria-label="Run your entire dev day from one window.">${words('Run your entire dev day')}<br>${words('from', 5)} <span class="w acc"><i style="--i:6">one</i></span> <span class="w acc"><i style="--i:7">window.</i></span></h1>
   <p class="lead rise" style="--d:.7s">Pull requests, deployments, servers, databases and AI agents in one fast Windows app. Free, and your data never leaves your PC.</p>
   <div class="cta rise" style="--d:.85s">${dlBtn()}<button type="button" class="btn lg" data-film="en">${ic('play')} Watch the film</button></div>
@@ -121,7 +121,7 @@ export function story({ ic }) {
     { time: '09:00', title: 'Plan', t: 'Start with what needs you', p: 'Open DevDeck and see what is due, what is overdue and what is on fire. Press play on a task and the timer starts for that client.', v: vPlan() },
     { time: '11:00', title: 'AI workspace', t: 'Build with an AI beside you', p: 'Bring your own model or coding agent. One button explains a log, writes the SQL or drafts the commit. Secrets are stripped first, and it only sends when you press it.', v: vAI(ic) },
     { time: '14:00', title: 'GitHub', t: 'Review and merge, right here', p: 'Read the real diff, comment on a line, watch the checks go green and merge. It uses your own gh login, so DevDeck never touches your token.', v: vPR(ic) },
-    { time: '15:30', title: 'Deployments', t: 'Ship it. Undo it in one click.', p: 'Vercel, Netlify, Render, Cloudflare and Fly.io in one list. Roll back in a click, but production always asks you to type the project name first.', v: vDep(ic) },
+    { time: '15:30', title: 'Deployments', t: 'Ship it. Undo it in one click.', p: 'Vercel, Netlify, Render, Cloudflare, Heroku or your own server. Roll back in a click, but production always asks you to type the project name first.', v: vDep(ic) },
     { time: '16:42', title: 'Servers', t: 'Hear about problems first', p: 'Live CPU, memory and disk for any server over SSH, with alerts in the background. You see it on your desktop before the client sees it on theirs.', v: vSrv() },
     { time: '18:00', title: 'Reports', t: 'Close the day with a report', p: 'Stop the timer. DevDeck writes the stand-up or client report from your commits, tasks and hours. Copy it as Markdown or export the timesheet.', v: vRep() }
   ]

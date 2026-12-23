@@ -46,9 +46,9 @@ export const filmDialog = ({ ic }) => `<dialog class="fd" id="film-dialog" aria-
 const SCN = [
   { pal: 'd', t: 'Find|anything.', p: 'Press <kbd>Ctrl</kbd> <kbd>K</kbd> and type a name. A project, a server, a client login: it is right there.', img: ['search-0', 'search-1', 'search-2', 'search-3', 'search-4'], step: 420, crop: [50, 24, 1.5], to: 'palette', more: 'The command bar' },
   { pal: 'r', t: 'Site down?|Know first.', p: 'DevDeck watches your sites from the tray and shows a Windows alert the moment one stops answering.', img: ['uptime-down'], crop: [96, 62, 1.55], to: 'uptime', more: 'Uptime and SSL' },
-  { pal: 'w', t: 'Databases.', p: 'MySQL, PostgreSQL, MongoDB, Redis and SQLite. Imported connections start read-only, so nothing breaks by accident.', img: ['databases'], crop: [36, 18, 1.5], to: 'databases', more: 'What it can do' },
+  { pal: 'w', t: 'Databases.', p: 'MySQL, PostgreSQL, SQL Server, Oracle, MongoDB, Redis and SQLite. Imported connections start read-only, so nothing breaks by accident.', img: ['databases'], crop: [36, 18, 1.5], to: 'databases', more: 'What it can do' },
   { pal: 'a', t: 'Docker.|Kubernetes.', p: 'Start and stop containers, then check your pods, nodes and deployments in the same window.', img: ['docker', 'k8s'], step: 2400, crop: [40, 14, 1.35], to: 'k8s', more: 'Kubernetes in DevDeck' },
-  { pal: 'd', t: 'Every|cloud.', p: 'AWS, Azure and Google Cloud through their own command line tools. No new logins, no console maze.', img: ['aws', 'azure', 'gcp'], step: 2200, crop: [50, 12, 1.3], to: 'fleet', more: 'Cloud health' },
+  { pal: 'd', t: 'Every|cloud.', p: 'AWS, Azure, Google Cloud and Oracle Cloud through their own command line tools. No new logins, no console maze.', img: ['aws', 'azure', 'gcp'], step: 2200, crop: [50, 12, 1.3], to: 'fleet', more: 'Cloud health' },
   { pal: 'w', t: 'Bring your|own AI.', p: 'Claude Code, Codex, Gemini or your own key. Ask it to find bugs in your changes before you ship them.', img: ['ai-typed', 'ai-answer'], step: 2400, crop: [46, 40, 1.5], to: 'ai', more: 'The AI workspace' }
 ]
 export const scenes = ({ ic }) => `<section class="scns" id="tour" aria-label="The real screens">${SCN.map((s, i) => `<article class="scn pal-${s.pal}${i % 2 ? ' flip' : ''}" style="--n:${Math.max(...s.t.split('|').map((l) => l.length))}"><div class="scn-in">
@@ -57,7 +57,7 @@ export const scenes = ({ ic }) => `<section class="scns" id="tour" aria-label="T
   </div></article>`).join('')}</section>`
 
 // ------------------------------------------------------------ 4. the wall
-const WALL = ['deployments', 'github', 'databases', 'docker', 'k8s', 'time', 'uptime', 'projects', 'envs', 'aihub-keys', 'domains', 'monitoring', 'vault', 'release', 'myday', 'aws', 'costs', 'home', 'logs', 'accounts', 'inbox', 'calendar', 'cicd', 'api', 'ports', 'terminal', 'dns', 'incidents', 'reports', 'clients', 'azure', 'gcp', 'runbooks', 'toolbox', 'network']
+const WALL = ['integrations', 'ship', 'agent', 'doctor', 'invoices', 'readiness', 'integrations-board', 'deployments', 'github', 'databases', 'docker', 'k8s', 'time', 'uptime', 'projects', 'envs', 'aihub-keys', 'domains', 'monitoring', 'vault', 'release', 'myday', 'aws', 'costs', 'home', 'logs', 'accounts', 'inbox', 'calendar', 'cicd', 'api', 'ports', 'terminal', 'dns', 'incidents', 'reports', 'clients', 'azure', 'gcp', 'runbooks', 'toolbox', 'network']
 export const wall = () => `<section class="wl" aria-label="${MODULES.length} tools in one app"><p class="sr">${MODULES.length} tools. One app.</p><div class="wl-pin" aria-hidden="true">
   <div class="wl-grid">${WALL.map((id) => `<img src="assets/wall/${id}.webp" alt="" width="520" height="302" loading="lazy">`).join('')}</div><div class="wl-shade"></div>
   <div class="wl-a"><b data-n="${MODULES.length}">${MODULES.length}</b><span>tools.</span></div><div class="wl-b">One app.</div></div></section>`

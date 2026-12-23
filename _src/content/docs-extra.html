@@ -1,7 +1,7 @@
     <h2 id="projects">Projects &amp; terminal</h2>
     <p><strong>Projects</strong> lists every repo and project folder DevDeck knows. Press <strong>Add project</strong> to add one folder, a parent folder (every sub-folder becomes a project) or to create a new one from a template (Next.js, Vite, Laravel, CodeIgniter, Express, Python).</p>
     <ul>
-      <li>Open a project in VS Code, Cursor, a terminal, WSL, lazygit or Explorer.</li>
+      <li>Open a project in VS Code, Cursor, Windsurf, Zed, a JetBrains IDE, a terminal, WSL, lazygit or Explorer.</li>
       <li><strong>Run</strong> lists what the project can do (npm / pnpm / yarn scripts, composer, <code>php artisan serve</code>, Makefile targets, docker compose, Django). The output streams live into the <strong>Terminal</strong> page and any port it announces gets an Open button.</li>
       <li>The Terminal page also opens real interactive SSH shells for your saved servers, with no password typing.</li>
       <li><strong>Git</strong> shows every repo at once (branch, ahead / behind, changes, stashes) with bulk fetch and a safe fast-forward pull that never merges.</li>
@@ -9,7 +9,7 @@
     </ul>
 
     <h2 id="api">API client &amp; Toolbox</h2>
-    <p>The <strong>API client</strong> is a Postman-style tool: tabs, params, JSON / form / raw bodies, Bearer, Basic and API-key auth, cURL import and code snippets. Use <code>{{variables}}</code> from environments (Local, Staging, Production); mark a variable <strong>secret</strong> to encrypt it. Collections have folders, their own variables and auth, and import / export Postman v2.1. <strong>Tests</strong> check status, time, JSON values and headers, you can set variables from a response to chain requests, and <strong>Run collection</strong> runs them all.</p>
+    <p>The <strong>API client</strong> is a Postman-style tool: tabs, params, JSON / form / raw bodies, Bearer, Basic and API-key auth, cURL import and code snippets. Use <code>{{variables}}</code> from environments (Local, Staging, Production); mark a variable <strong>secret</strong> to encrypt it. Collections have folders, their own variables and auth, import / export Postman v2.1, and import Insomnia and Bruno. <strong>Tests</strong> check status, time, JSON values and headers, you can set variables from a response to chain requests, and <strong>Run collection</strong> runs them all.</p>
     <p>The <strong>Toolbox</strong> has 24 offline tools: JSON, diff, regex, cron explainer, JWT decode, hashes, HMAC, Base64, URL, UUIDs, password and key generators, colour converter, chmod calculator and more. Nothing is sent to a website.</p>
     <!--SPLIT-->
     <h2 id="k8s">Docker &amp; Kubernetes</h2>
@@ -19,14 +19,18 @@
     <h2 id="runbooks">Runbooks</h2>
     <p>A runbook is a saved list of steps: a local command, an SSH command, kubectl, an HTTP call, a confirmation, a wait or a note. Use variables, watch live output, retry from the failed step and read the run history. Runbooks can be shared with teammates through <strong>Team sharing</strong>, which never includes secrets.</p>
 
-    <h2 id="clients">Client work</h2>
+    <h2 id="clients">Client work &amp; invoices</h2>
     <ul>
       <li><strong>Clients &amp; tasks</strong>: a Kanban board per client with priority and due dates. Press play on a card to start the timer.</li>
-      <li><strong>Time tracking</strong>: starting a timer stops the running one. Export a CSV timesheet for invoicing.</li>
-      <li><strong>Reports</strong>: stand-up, weekly, client and invoice drafts from commits, time and tasks, as Markdown or CSV.</li>
-      <li><strong>Vault</strong>: client logins encrypted with Windows DPAPI. Copy clears the clipboard after 30 seconds.</li>
+      <li><strong>Time tracking</strong>: starting a timer stops the running one. Import from Toggl Track, Clockify or WakaTime, or export a CSV timesheet.</li>
+      <li><strong>Reports</strong>: stand-up, weekly and client reports from commits, time and tasks, as Markdown or CSV. <strong>Unassigned work</strong> suggests a client for hours that have none.</li>
+      <li><strong>Invoices</strong> (a tab of Reports): fill in <strong>Invoice details</strong> once, set an hourly rate, then turn a client's unbilled hours into a numbered invoice. Mark it sent, paid or void and export it as PDF. Hours on an invoice are never offered again.</li>
+      <li><strong>Vault</strong>: client logins encrypted with Windows DPAPI. Copy clears the clipboard after 30 seconds. Logins from 1Password and Bitwarden can be searched and copied through their own command line tools.</li>
       <li><strong>Domains &amp; SSL</strong>: warnings 14 days before a certificate and 30 days before a registration expires.</li>
     </ul>
+
+    <h2 id="notes">Notes &amp; docs</h2>
+    <p>Add your Obsidian vault folder, a Notion token or a Confluence account under <strong>Sources</strong>, then search them together, also from <kbd>Ctrl</kbd> <kbd>K</kbd> with <code>notes</code> and your words. You can add a line to today's Obsidian note; the old file is copied first.</p>
 
     <h2 id="desktop">Widgets, command bar &amp; CLI</h2>
     <ul>
